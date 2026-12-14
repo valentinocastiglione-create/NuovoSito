@@ -501,6 +501,18 @@
     cursor: pointer; transition: opacity 0.2s;
   }
   .gdpr-close:hover { opacity: 0.7; }
+  .gdpr-lang[hidden] { display: none; }
+  #gdpr-modal-box a { color: #111; text-underline-offset: 2px; }
+  .gdpr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .gdpr-actions .gdpr-close { margin: 0; }
+  .gdpr-prefs {
+    background: transparent; color: #111;
+    border: 1px solid rgba(0,0,0,0.3); border-radius: 100px;
+    padding: 10px 24px;
+    font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .gdpr-prefs:hover { opacity: 0.6; }
 
   @media (max-width: 768px) {
     #cookie-banner {
@@ -670,10 +682,36 @@
     wait_for_update: 500
   });
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7F9WTKV3Z0"></script>
 <script>
-  gtag('js', new Date());
-  gtag('config', 'G-7F9WTKV3Z0', { anonymize_ip: true });
+  // Google Analytics 4 viene scaricato SOLO dopo il consenso dell'utente (loadAnalytics).
+  // Prima del consenso, o se l'utente rifiuta, nessuna richiesta parte verso Google.
+  var GA_ID = 'G-7F9WTKV3Z0';
+  function loadAnalytics() {
+    window['ga-disable-' + GA_ID] = false;
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var el = document.createElement('script');
+    el.async = true;
+    el.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(el);
+    gtag('js', new Date());
+    gtag('config', GA_ID, { anonymize_ip: true });
+  }
+  function stopAnalytics() {
+    window['ga-disable-' + GA_ID] = true;
+    gtag('consent', 'update', { analytics_storage: 'denied' });
+    // elimina gli eventuali cookie di Google Analytics già presenti
+    var host = location.hostname, bare = host.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid') {
+        ['', host, '.' + host, '.' + bare].forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
 </script>
 <!-- Schema.org structured data per SEO locale -->
 <script type="application/ld+json">
@@ -758,17 +796,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 </head>
 <body>
-<!-- Testo SEO per indicizzazione geografica — non visibile all'utente -->
-<div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip:rect(0,0,0,0);">
-  <h1>Valentino Castiglione — Videomaker e Filmmaker a Pordenone</h1>
-  <p>Videomaker professionista con sede a Maniago, Pordenone, specializzato in produzione video commerciale nel Friuli Venezia Giulia. 
-  Produzione spot pubblicitari Pordenone, corporate movie Friuli, video aziendali Udine, documentari Venezia, music video, 
-  riprese aeree drone Pordenone, video agency Friuli Venezia Giulia, produzione filmati industriali Pordenone, 
-  produzione video Trieste, videomaker Udine, filmmaker Venezia, video production company Friuli.</p>
-  <p>Servizi: regia cinematografica, cinematografia, drone cinematography, storytelling visivo, consulenza creativa. 
-  Operativo a Pordenone, Udine, Venezia, Trieste, Treviso e in tutta Italia.</p>
-</div>
-
 <div id="cursor"><div id="cursor-dot"></div><span id="cursor-label">SCROLL</span></div>
 
 <!-- HEADER -->
@@ -1070,6 +1097,7 @@ function preloadAdjacentSlide(idx) {
 let PROJECTS = [];
 let PROFILE = null;
 let UI = null;
+let COOKIE = null;
 
 // ── SISTEMA MULTILINGUA (IT/EN) ─────────────────────────────────────────────
 let LANG = localStorage.getItem('vc-lang') || 'it';
@@ -1095,6 +1123,18 @@ function tArr(field) {
 function tui(key, fallback) {
   if (UI && UI[key]) return t(UI[key]);
   return fallback;
+}
+
+// Testi del banner cookie dal JSON (campi {it,en} oppure stringa semplice)
+function renderCookie() {
+  const ck = COOKIE;
+  if (!ck) return;
+  const bannerP = document.querySelector('#cookie-banner p');
+  if (bannerP) bannerP.innerHTML = t(ck.testo_banner) + ' <a href="#" id="gdpr-link">' + t(ck.link_privacy) + '</a>.';
+  const btnAccetta = document.getElementById('cookie-accept');
+  const btnRifiuta = document.getElementById('cookie-decline');
+  if (btnAccetta) btnAccetta.textContent = t(ck.bottone_accetta);
+  if (btnRifiuta) btnRifiuta.textContent = t(ck.bottone_rifiuta);
 }
 
 // Ricostruisce il pannello profilo nella lingua corrente
@@ -1158,6 +1198,10 @@ function applyLang(lang) {
 
   // Se un drawer è aperto, ricaricalo nella nuova lingua
   if (drawerOpen && currentDrawerIdx != null) openDrawer(currentDrawerIdx);
+
+  // Banner cookie e informativa privacy nella lingua corrente
+  renderCookie();
+  document.querySelectorAll('.gdpr-lang').forEach(el => { el.hidden = el.dataset.lang !== LANG; });
 
   // Griglia + pulsante vista nella nuova lingua
   if (PROJECTS.length) buildGrid();
@@ -1243,22 +1287,7 @@ async function loadProjects() {
     UI = data.ui || null;
 
     renderProfile();
-    if (data.cookie) {
-      const ck = data.cookie;
-      const bannerP = document.querySelector('#cookie-banner p');
-      if (bannerP) {
-        bannerP.innerHTML = ck.testo_banner + ' <a href="#" id="gdpr-link">' + ck.link_privacy + '</a>.';
-        const gdprLink = document.getElementById('gdpr-link');
-        if (gdprLink) gdprLink.addEventListener('click', e => {
-          e.preventDefault(); e.stopPropagation();
-          document.getElementById('gdpr-modal').classList.add('open');
-        });
-      }
-      const btnAccetta = document.getElementById('cookie-accept');
-      const btnRifiuta = document.getElementById('cookie-decline');
-      if (btnAccetta) btnAccetta.textContent = ck.bottone_accetta;
-      if (btnRifiuta) btnRifiuta.textContent = ck.bottone_rifiuta;
-    }
+    COOKIE = data.cookie || null;
   } else {
     const fallback = [
       {"titolo":"Adria_Campaign2025","anno":"2025","cliente":"Adria Mobil","tipo":"Commercial","descrizione":"For this project, I planned and executed the aerial drone footage, helping to lend a sense of spaciousness and dynamism to the campaign images.","galleria":[],"youtube":"https://www.youtube.com/watch?v=Ei_UJrNIuQk"},
@@ -1795,7 +1824,7 @@ if (document.readyState === 'loading') {
 <!-- COOKIE BANNER -->
 <div id="cookie-banner">
   <p>
-    Questo sito utilizza cookie tecnici e, previo consenso, cookie analitici (Google Analytics) per migliorare l'esperienza di navigazione. I dati sono anonimi e non vengono ceduti a terzi.
+    Questo sito salva nel browser solo ciò che serve al funzionamento (lingua e scelta sui cookie). Solo con il tuo consenso usa Google Analytics per statistiche sulle visite.
     <a href="#" id="gdpr-link">Leggi l'informativa sulla privacy</a>.
   </p>
   <div class="cookie-actions">
@@ -1807,44 +1836,101 @@ if (document.readyState === 'loading') {
 <!-- GDPR MODAL -->
 <div id="gdpr-modal">
   <div id="gdpr-modal-box">
-    <h2>Informativa sulla Privacy</h2>
-    <p>Ai sensi del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003, come modificato dal D.Lgs. 101/2018, il presente sito informa gli utenti sul trattamento dei dati personali.</p>
 
-    <h3>Titolare del trattamento</h3>
-    <p>
-      Valentino Castiglione<br>
-      Via Mantellin, 3 — 33085 Maniago (PN)<br>
-      Tel. 346 7119244<br>
-      P.IVA 01904320932<br>
-      <a href="#" id="gdpr-email-link" onclick="revealEmail(event)">info@valentinocastiglione.com</a>
-    </p>
+    <div class="gdpr-lang" data-lang="it">
+      <h2>Informativa sulla Privacy</h2>
+      <p>Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003, come modificato dal D.Lgs. 101/2018, per le persone che visitano questo sito.</p>
 
-    <h3>Dati raccolti</h3>
-    <p>Questo sito <strong>non raccoglie, non archivia e non trasmette</strong> dati personali degli utenti. Non sono presenti:</p>
-    <ul>
-      <li>Cookie di profilazione o tracciamento</li>
-      <li>Sistemi di analisi del traffico (es. Google Analytics)</li>
-      <li>Form di contatto con raccolta dati</li>
-      <li>Integrazioni con social network che tracciano il comportamento</li>
-    </ul>
+      <h3>Titolare del trattamento</h3>
+      <p>
+        Valentino Castiglione<br>
+        Via Mantellin, 3 — 33085 Maniago (PN)<br>
+        Tel. 346 7119244<br>
+        P.IVA 01904320932<br>
+        <a href="#" onclick="revealEmail(event)">info@valentinocastiglione.com</a>
+      </p>
 
-    <h3>Cookie tecnici</h3>
-    <p>Il sito utilizza cookie tecnici essenziali al funzionamento (es. preferenze di sessione). Non è richiesto consenso ai sensi dell'art. 122 del Codice Privacy per i soli cookie tecnici.</p>
+      <h3>Quali dati tratto e perché</h3>
+      <ul>
+        <li><strong>Modulo "Prenota un progetto".</strong> Se lo compili, tratto i dati che inserisci: nome, cognome, e-mail, telefono (facoltativo), città e paese, tipo di progetto, budget e tempistiche (facoltativi), descrizione del progetto e se siamo già in contatto. Li uso solo per risponderti e preparare un'eventuale proposta. Base giuridica: la tua richiesta e le misure precontrattuali (art. 6.1.b GDPR). Il modulo è gestito dal servizio Formspree (Formspree, Inc., Stati Uniti), che riceve i dati e li inoltra alla mia casella e-mail. Li conservo per il tempo necessario a gestire la richiesta e, se nasce un rapporto di lavoro, per i tempi previsti dagli obblighi di legge (ad esempio fiscali).</li>
+        <li><strong>E-mail e telefono.</strong> Se mi scrivi o mi chiami, uso i tuoi dati solo per risponderti.</li>
+        <li><strong>Dati tecnici di navigazione.</strong> Il sito è pubblicato tramite Cloudflare (hosting e rete di distribuzione), che tratta dati tecnici come l'indirizzo IP e le informazioni sul dispositivo per consegnare le pagine e proteggere il sito da abusi. I video sono distribuiti da Bunny.net (BunnyWay d.o.o., Slovenia), che riceve l'indirizzo IP per consegnare i file. Base giuridica: legittimo interesse al funzionamento e alla sicurezza del sito (art. 6.1.f GDPR).</li>
+      </ul>
+      <p>Non vendo i dati, non li cedo a terzi per scopi propri e non li uso per profilazione o marketing.</p>
 
-    <h3>Cookie analitici (Google Analytics 4)</h3>
-    <p>Previo consenso, il sito utilizza Google Analytics 4 per raccogliere statistiche anonime sulla navigazione (pagine visitate, durata sessione, provenienza geografica aggregata). L'IP viene anonimizzato. Nessun dato personale identificabile viene raccolto o ceduto a terzi. Il consenso può essere revocato in qualsiasi momento cancellando i cookie del browser.</p>
-    <p>Per maggiori informazioni: <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a> — <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noreferrer">Opt-out Google Analytics</a>.</p>
+      <h3>Dati salvati nel browser</h3>
+      <p>Il sito salva nel browser (localStorage), senza cookie di tracciamento, la lingua che scegli e la tua scelta sui cookie con la relativa data. Sono necessari al funzionamento e non richiedono consenso (art. 122 Codice Privacy).</p>
 
-    <h3>Google Fonts</h3>
-    <p>Il sito carica font tipografici dal servizio Google Fonts. Ciò comporta una richiesta ai server Google che può includere l'indirizzo IP dell'utente. Per maggiori info: <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a>.</p>
+      <h3>Statistiche con Google Analytics 4 (solo con il tuo consenso)</h3>
+      <p>Solo se premi "Accetta", il sito carica Google Analytics 4 (Google Ireland Ltd / Google LLC) per statistiche sulle visite: pagine viste, durata, provenienza geografica approssimativa, tipo di dispositivo. Google imposta propri cookie (ad esempio _ga). Prima del consenso, o se rifiuti, Google Analytics non viene caricato e non riceve alcun dato. I dati statistici sono conservati per il periodo impostato nell'account Analytics (al massimo 14 mesi). Google può trattare i dati anche negli Stati Uniti, con le garanzie previste dal GDPR.</p>
+      <p>Il consenso è facoltativo e puoi cambiarlo in qualsiasi momento con il pulsante "Modifica preferenze cookie" qui sotto. Per maggiori informazioni: <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a>.</p>
 
-    <h3>Diritti dell'utente</h3>
-    <p>Ai sensi degli artt. 15–22 GDPR, gli utenti hanno diritto di accesso, rettifica, cancellazione, limitazione e portabilità dei dati. Per esercitare tali diritti, contattare il titolare.</p>
+      <h3>Altri servizi di terze parti</h3>
+      <ul>
+        <li><strong>Google Fonts:</strong> il font Poppins è caricato dai server di Google, che riceve il tuo indirizzo IP.</li>
+        <li><strong>jsDelivr:</strong> la libreria per la riproduzione video (hls.js) è caricata da cdn.jsdelivr.net, che riceve il tuo indirizzo IP.</li>
+        <li><strong>Link esterni</strong> (YouTube, Instagram, LinkedIn): i dati vengono trattati da questi servizi solo se clicchi sui link, secondo le loro informative.</li>
+      </ul>
 
-    <h3>Aggiornamenti</h3>
-    <p>La presente informativa può essere aggiornata. Ultima modifica: Maggio 2025.</p>
+      <h3>I tuoi diritti</h3>
+      <p>Ai sensi degli artt. 15–22 GDPR hai diritto di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, e puoi revocare il consenso in qualsiasi momento. Per esercitarli scrivi a info@valentinocastiglione.com. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).</p>
 
-    <button class="gdpr-close" id="gdpr-close-btn">Chiudi</button>
+      <h3>Aggiornamenti</h3>
+      <p>Questa informativa può essere aggiornata. Ultima modifica: dicembre 2026.</p>
+
+      <div class="gdpr-actions">
+        <button class="gdpr-close" type="button">Chiudi</button>
+        <button class="gdpr-prefs" type="button">Modifica preferenze cookie</button>
+      </div>
+    </div>
+
+    <div class="gdpr-lang" data-lang="en" hidden>
+      <h2>Privacy Policy</h2>
+      <p>Information pursuant to Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR) and Italian Legislative Decree 196/2003, as amended, for people visiting this website.</p>
+
+      <h3>Data controller</h3>
+      <p>
+        Valentino Castiglione<br>
+        Via Mantellin, 3 — 33085 Maniago (PN), Italy<br>
+        Tel. +39 346 7119244<br>
+        VAT no. IT01904320932<br>
+        <a href="#" onclick="revealEmail(event)">info@valentinocastiglione.com</a>
+      </p>
+
+      <h3>What data I process and why</h3>
+      <ul>
+        <li><strong>"Book a project" form.</strong> If you fill it in, I process the data you enter: first and last name, e-mail, phone (optional), city and country, project type, budget and timeline (optional), project description and whether we already work together. I use it only to reply and to prepare a possible proposal. Legal basis: your request and pre-contractual steps (Art. 6.1.b GDPR). The form is handled by Formspree (Formspree, Inc., United States), which receives the data and forwards it to my mailbox. I keep it for as long as needed to handle your request and, if we start working together, for the periods required by law (for example tax rules).</li>
+        <li><strong>E-mail and phone.</strong> If you write or call me, I use your details only to reply.</li>
+        <li><strong>Technical browsing data.</strong> The site is delivered through Cloudflare (hosting and content delivery network), which processes technical data such as your IP address and device information to serve the pages and protect the site from abuse. Videos are delivered by Bunny.net (BunnyWay d.o.o., Slovenia), which receives your IP address to deliver the files. Legal basis: legitimate interest in the operation and security of the site (Art. 6.1.f GDPR).</li>
+      </ul>
+      <p>I do not sell your data, I do not pass it on to third parties for their own purposes and I do not use it for profiling or marketing.</p>
+
+      <h3>Data stored in your browser</h3>
+      <p>The site stores in your browser (localStorage), without tracking cookies, the language you choose and your cookie choice with its date. They are necessary for the site to work and do not require consent (Art. 122 of the Italian Privacy Code).</p>
+
+      <h3>Statistics with Google Analytics 4 (only with your consent)</h3>
+      <p>Only if you press "Accept", the site loads Google Analytics 4 (Google Ireland Ltd / Google LLC) for visit statistics: pages viewed, duration, approximate geographic origin, device type. Google sets its own cookies (for example _ga). Before you consent, or if you decline, Google Analytics is not loaded and receives no data. Statistical data is kept for the period set in the Analytics account (at most 14 months). Google may also process data in the United States, with the safeguards provided by the GDPR.</p>
+      <p>Consent is optional and you can change it at any time with the "Change cookie preferences" button below. More information: <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a>.</p>
+
+      <h3>Other third-party services</h3>
+      <ul>
+        <li><strong>Google Fonts:</strong> the Poppins font is loaded from Google's servers, which receive your IP address.</li>
+        <li><strong>jsDelivr:</strong> the video playback library (hls.js) is loaded from cdn.jsdelivr.net, which receives your IP address.</li>
+        <li><strong>External links</strong> (YouTube, Instagram, LinkedIn): these services process data only if you click the links, according to their own policies.</li>
+      </ul>
+
+      <h3>Your rights</h3>
+      <p>Under Articles 15–22 GDPR you have the right of access, rectification, erasure, restriction, portability and objection, and you can withdraw consent at any time. To exercise them, write to info@valentinocastiglione.com. You also have the right to lodge a complaint with the Italian data protection authority (Garante per la protezione dei dati personali, www.garanteprivacy.it) or with your local authority.</p>
+
+      <h3>Updates</h3>
+      <p>This policy may be updated. Last updated: December 2026.</p>
+
+      <div class="gdpr-actions">
+        <button class="gdpr-close" type="button">Close</button>
+        <button class="gdpr-prefs" type="button">Change cookie preferences</button>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -1862,21 +1948,43 @@ if (document.readyState === 'loading') {
   </div>
 </footer>
 <script>
+// Apre il client di posta (indirizzo composto via JS per ridurre lo spam)
+window.revealEmail = function (e) {
+  e.preventDefault(); e.stopPropagation();
+  var addr = 'info' + '@' + 'valentinocastiglione.com';
+  var el = e.currentTarget || e.target;
+  if (el && el.tagName === 'A') { el.href = 'mailto:' + addr; el.textContent = addr; }
+  window.location.href = 'mailto:' + addr;
+};
+
 document.addEventListener('DOMContentLoaded', function() {
   const banner = document.getElementById('cookie-banner');
   const modal = document.getElementById('gdpr-modal');
   function gc(){try{return localStorage.getItem('cookie-consent');}catch(e){return null;}}
   function sc(v){try{localStorage.setItem('cookie-consent',v);localStorage.setItem('cookie-consent-date',Date.now()+'');}catch(e){}}
+  function clr(){try{localStorage.removeItem('cookie-consent');localStorage.removeItem('cookie-consent-date');}catch(e){}}
   function exp(){try{const d=localStorage.getItem('cookie-consent-date');return !d||(Date.now()-parseInt(d))>365*24*60*60*1000;}catch(e){return true;}}
-  if(!gc()||exp()){banner.classList.remove('hidden');try{localStorage.removeItem('cookie-consent');localStorage.removeItem('cookie-consent-date');}catch(e){}}
-  else banner.classList.add('hidden');
-  document.getElementById('cookie-accept').addEventListener('click',()=>{sc('accepted');banner.classList.add('hidden');if(typeof gtag!=='undefined'){gtag('consent','update',{analytics_storage:'granted'});gtag('event','page_view');}});
-  document.getElementById('cookie-decline').addEventListener('click',()=>{sc('declined');banner.classList.add('hidden');if(typeof gtag!=='undefined')gtag('consent','update',{analytics_storage:'denied'});});
-  if(gc()==='accepted'&&typeof gtag!=='undefined'){gtag('consent','update',{analytics_storage:'granted'});gtag('event','page_view');}
-  const gl=document.getElementById('gdpr-link'); if(gl)gl.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();modal.classList.add('open');});
-  document.getElementById('gdpr-close-btn').addEventListener('click',()=>modal.classList.remove('open'));
-  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
-  const fg=document.getElementById('footer-gdpr-link'); if(fg)fg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();modal.classList.add('open');});
+  function openModal(){modal.classList.add('open');}
+  function closeModal(){modal.classList.remove('open');}
+
+  // Stato iniziale: Google Analytics parte solo se il consenso è già stato dato
+  if(!gc()||exp()){banner.classList.remove('hidden');clr();}
+  else{banner.classList.add('hidden');if(gc()==='accepted')loadAnalytics();}
+
+  document.getElementById('cookie-accept').addEventListener('click',()=>{sc('accepted');banner.classList.add('hidden');loadAnalytics();});
+  document.getElementById('cookie-decline').addEventListener('click',()=>{sc('declined');banner.classList.add('hidden');stopAnalytics();});
+
+  // Link all'informativa (nel banner, nel footer, oppure via #privacy)
+  banner.addEventListener('click',e=>{if(e.target.closest('#gdpr-link')){e.preventDefault();e.stopPropagation();openModal();}});
+  const fg=document.getElementById('footer-gdpr-link'); if(fg)fg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openModal();});
+  if(location.hash==='#privacy')openModal();
+
+  // Pulsanti dentro l'informativa
+  modal.addEventListener('click',e=>{
+    if(e.target===modal||e.target.closest('.gdpr-close')){closeModal();return;}
+    if(e.target.closest('.gdpr-prefs')){clr();stopAnalytics();closeModal();banner.classList.remove('hidden');}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
 });
 </script>
 </body>
