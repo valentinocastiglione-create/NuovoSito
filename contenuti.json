@@ -262,6 +262,21 @@
 "en": "A video created to showcase Falmec's participation in the SICAM Pordenone 2025 trade show.We captured their first appearance at SICAM 2025 through a video that goes beyond simply depicting a space: it captures a vision of the contemporary kitchen."
 },
 "galleria": []
+}, 
+{
+"titolo": "Dolomia_OpenDay2026",
+"anno": "2026",
+"cliente": "Acqua Dolomia",
+"tipo": {
+"it": "Social",
+"en": "Social"
+},
+"descrizione": {
+"it": "Il racconto video dell'Open Day Dolomia: persone, nuovi impianti e visione futura in una giornata di festa e condivisione.",
+"en": "The video story of the Dolomia Open Day: people, new facilities and a vision for the future in a day of celebration and sharing."
+},
+"galleria": []
+
 }
 
     ],
@@ -281,8 +296,8 @@
             ]
         },
         "citta": {
-            "it": "Venezia",
-            "en": "Venice"
+            "it": "Pordenone;Friuli Venezia Giulia",
+            "en": "Pordenone;Friuli Venezia Giulia"
         },
         "statement": {
             "it": "Dirigere significa avere una visione.. e io riesco a vederti nel profondo della tua anima.",
