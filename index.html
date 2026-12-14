@@ -10,7 +10,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://img.youtube.com; media-src 'self' blob: https://vz-90ccff20-99b.b-cdn.net; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://vz-90ccff20-99b.b-cdn.net https://cdn.jsdelivr.net;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://img.youtube.com https://vz-90ccff20-99b.b-cdn.net; media-src 'self' blob: https://vz-90ccff20-99b.b-cdn.net; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://vz-90ccff20-99b.b-cdn.net https://cdn.jsdelivr.net;">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Valentino Castiglione Filmmaker</title>
 <meta name="description" content="Valentino Castiglione — Videomaker e Filmmaker a Pordenone, Friuli Venezia Giulia. Produzione video professionale: spot pubblicitari, corporate movie, documentari, music video e riprese drone. Operativo a Pordenone, Udine, Venezia e in tutta Italia.">
@@ -25,6 +25,7 @@
 <meta name="twitter:title" content="Valentino Castiglione Filmmaker">
 <meta name="twitter:description" content="Director, Cinematographer and Drone Cinematographer based in Venice.">
 <meta name="twitter:image" content="https://www.valentinocastiglione.com/CONTENUTI_SITO/og-image.png">
+<link rel="preload" href="contenuti.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -577,6 +578,85 @@
   @media (max-width: 768px) {
     #lang-btn { height: 28px; font-size: 9px; padding: 0 10px; }
   }
+
+  /* ── PRE-INIT: nasconde i titoli finché l'ordine dei progetti non è pronto ── */
+  #rail:not(.ready) .slide-ui { opacity: 0; }
+
+  /* ── VISTA GRIGLIA ── */
+  #view-toggle {
+    width: 38px; height: 38px; padding: 0;
+    justify-content: center;
+    background: rgba(0,0,0,0.92); color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  #view-toggle:hover { opacity: 0.75; }
+  #view-toggle svg { display: block; }
+  #grid-view {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--bg);
+    overflow-y: auto; overflow-x: hidden;
+    padding: 88px 20px 56px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+  }
+  #grid-view.open { opacity: 1; pointer-events: all; }
+  .grid-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .grid-card {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    padding: 0; border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111;
+    color: var(--fg);
+    font-family: 'Poppins', sans-serif;
+    text-align: left;
+    cursor: pointer;
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    transition: outline-color 0.2s;
+  }
+  .grid-card.current { outline-color: rgba(255,255,255,0.55); }
+  .grid-card:focus-visible { outline-color: #fff; }
+  .gc-media { position: absolute; inset: 0; }
+  .gc-media img, .gc-media video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .gc-media img { transition: transform 0.6s var(--ease); }
+  .grid-card:hover .gc-media img { transform: scale(1.04); }
+  .gc-media video { opacity: 0; transition: opacity 0.35s ease; }
+  .gc-media video.on { opacity: 1; }
+  .gc-shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0) 55%);
+  }
+  .gc-info { position: absolute; left: 14px; right: 14px; bottom: 11px; pointer-events: none; }
+  .gc-title { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.3; }
+  .gc-meta { font-size: 10px; letter-spacing: 0.04em; color: rgba(242,242,242,0.7); margin-top: 3px; }
+  body.grid-mode #slide-counter { opacity: 0; }
+  @media (max-width: 768px) {
+    #view-toggle { position: fixed; top: 62px; right: 12px; width: 28px; height: 28px; }
+    #view-toggle svg { width: 14px; height: 14px; }
+    #grid-view { padding: 104px 12px 24px; }
+    .grid-wrap { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-card { border-radius: 8px; }
+    .gc-info { left: 9px; right: 9px; bottom: 7px; }
+    .gc-title { font-size: 10px; letter-spacing: 0.02em; }
+    .gc-meta { display: none; }
+  }
 </style>
 <!-- Google Analytics 4 (attivato solo dopo consenso cookie) -->
 <script>
@@ -702,6 +782,10 @@
 
 <!-- TOP-RIGHT CONTROLS (lang + sound) -->
 <div id="top-controls">
+  <button id="view-toggle" class="chip" aria-label="Vista a griglia" title="Vista a griglia" aria-pressed="false">
+    <svg id="icon-grid" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg>
+    <svg id="icon-slides" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="display:none"><rect x="1.5" y="3" width="13" height="10"/></svg>
+  </button>
   <button id="lang-btn" aria-label="Cambia lingua / Switch language">
     <span id="lang-it" class="lang-on">IT</span>
     <span class="lang-sep">|</span>
@@ -756,6 +840,9 @@
 </aside>
 
 <div id="backdrop"></div>
+
+<!-- GRID VIEW -->
+<div id="grid-view" aria-hidden="true"><div class="grid-wrap" id="grid-wrap"></div></div>
 
 <!-- PROJECT RAIL -->
 <main id="rail">
@@ -1069,24 +1156,87 @@ function applyLang(lang) {
 
   // Se un drawer è aperto, ricaricalo nella nuova lingua
   if (drawerOpen && currentDrawerIdx != null) openDrawer(currentDrawerIdx);
+
+  // Griglia + pulsante vista nella nuova lingua
+  if (PROJECTS.length) buildGrid();
+  updateViewToggle();
 }
 
 
 
+// Ordina le slide (e i progetti) secondo il campo "ordine" di contenuti.json.
+// Le slide sono collegate ai progetti tramite il titolo (stesso nome nel chip della slide e in "titolo").
+// Senza "ordine": dal più recente al più vecchio per anno, a parità di anno vale l'ordine del file.
+function applyOrder(list) {
+  const railEl = document.getElementById('rail');
+  const anchor = document.getElementById('nav-prev');
+  const secs = Array.from(railEl.querySelectorAll('.slide'));
+  const byTitle = new Map();
+  secs.forEach(sl => {
+    const c = sl.querySelector('.slide-title-chip');
+    if (c) byTitle.set(c.textContent.trim(), sl);
+  });
+  const used = new Set();
+  const items = [];
+  list.forEach((p, i) => {
+    const sl = byTitle.get(p.title);
+    if (sl && !used.has(sl)) { used.add(sl); items.push({ p, sl, i }); }
+  });
+  // slide presenti nella pagina ma non nel JSON: in coda, senza crash
+  secs.forEach(sl => {
+    if (used.has(sl)) return;
+    const c = sl.querySelector('.slide-title-chip');
+    items.push({ p: { title: c ? c.textContent.trim() : '', year: '', client: '', type: '', body: '', gallery: [], youtube: null, thumb: null, order: null }, sl, i: 1000 + items.length });
+  });
+  const key = x => (x.p.order == null ? Infinity : x.p.order);
+  items.sort((a, b) => {
+    const ka = key(a), kb = key(b);
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    const ya = parseInt(a.p.year, 10) || 0, yb = parseInt(b.p.year, 10) || 0;
+    if (ya !== yb) return yb - ya;
+    return a.i - b.i;
+  });
+  PROJECTS = items.map(x => x.p);
+  items.forEach((x, k) => {
+    railEl.insertBefore(x.sl, anchor);
+    x.sl.dataset.index = k;
+    const btn = x.sl.querySelector('[data-open-drawer]');
+    if (btn) btn.dataset.openDrawer = k;
+    x.sl.classList.toggle('active', k === 0);
+  });
+  slides = Array.from(railEl.querySelectorAll('.slide'));
+  total = slides.length;
+  layoutSlides();
+}
+
+function mapProject(p) {
+  const ord = (p.ordine !== undefined && p.ordine !== null && p.ordine !== '' && !isNaN(Number(p.ordine))) ? Number(p.ordine) : null;
+  return {
+    title: p.titolo,
+    year: p.anno,
+    client: p.cliente,
+    type: p.tipo,          // {it,en} o stringa
+    body: p.descrizione,   // {it,en} o stringa
+    gallery: p.galleria,
+    youtube: p.youtube || null,
+    thumb: p.miniatura || null,
+    order: ord
+  };
+}
+
 async function loadProjects() {
+  let data = null;
   try {
     const res = await fetch('contenuti.json');
-    const data = await res.json();
+    data = await res.json();
+    if (!data || !Array.isArray(data.progetti)) throw new Error('formato non valido');
+  } catch (e) {
+    console.warn('contenuti.json non raggiungibile, uso dati inline:', e);
+    data = null;
+  }
 
-    PROJECTS = data.progetti.map(p => ({
-      title: p.titolo,
-      year: p.anno,
-      client: p.cliente,
-      type: p.tipo,          // {it,en} o stringa
-      body: p.descrizione,   // {it,en} o stringa
-      gallery: p.galleria,
-      youtube: p.youtube || null
-    }));
+  if (data) {
+    applyOrder(data.progetti.map(mapProject));
     PROFILE = data.profilo || null;
     UI = data.ui || null;
 
@@ -1107,38 +1257,33 @@ async function loadProjects() {
       if (btnAccetta) btnAccetta.textContent = ck.bottone_accetta;
       if (btnRifiuta) btnRifiuta.textContent = ck.bottone_rifiuta;
     }
-
-  
-    // Applica la lingua salvata a tutta l'interfaccia una volta caricati i dati
-    applyLang(LANG);
-  } catch(e) {
-    console.warn('contenuti.json non raggiungibile, uso dati inline:', e);
+  } else {
     const fallback = [
-      {"titolo":"Adria_Campaign2025","anno":"2025","cliente":"Adria Mobil","tipo":"Commercial","descrizione":"For this project, I planned and executed the aerial drone footage, helping to lend a sense of spaciousness and dynamism to the campaign images. My work allowed us to capture the balance between luxury, comfort, and outdoor living from above, offering a unique perspective that effectively highlighted the creative concept.","galleria":[],"youtube":"https://www.youtube.com/watch?v=Ei_UJrNIuQk"},
-      {"titolo":"Avalant_Victoria","anno":"2024","cliente":"Avalant","tipo":"Music Video","descrizione":"A music video I directed for the artist Avalant. The composer's intention with this track is to recreate a specific moment: one of abstraction and mental journey. To visually convey this idea, I chose geometric shapes and color palettes capable of evoking that sense of detachment from reality—a visual language that interacts with the Synthwave sounds of the music, yet becomes its true protagonist. Colors, movements, and visual compositions guide the viewer through different levels of abstraction, making the perceptual experience something autonomous and immediate, even before the music comes into play.\n\nGo to YouTube, look it up, and give it a listen.","galleria":[{"src":"CONTENUTI_SITO/Avalant_1_88_1.jpg","alt":"Avalant 1"},{"src":"CONTENUTI_SITO/Avalant_3_5_1.jpg","alt":"Avalant 2"},{"src":"CONTENUTI_SITO/Avalant_5_1_1.jpg","alt":"Avalant 3"},{"src":"CONTENUTI_SITO/Avalant_5_3_1.jpg","alt":"Avalant 4"},{"src":"CONTENUTI_SITO/Avalant_5_15_1.jpg","alt":"Avalant 5"},{"src":"CONTENUTI_SITO/Avalant_5_21_1.jpg","alt":"Avalant 6"},{"src":"CONTENUTI_SITO/Avalant_1_2_1.jpg","alt":"Avalant 7"},{"src":"CONTENUTI_SITO/Avalant_1_24_1.jpg","alt":"Avalant 8"},{"src":"CONTENUTI_SITO/Avalant_1_38_1.jpg","alt":"Avalant 9"},{"src":"CONTENUTI_SITO/Avalant_1_44_1.jpg","alt":"Avalant 10"},{"src":"CONTENUTI_SITO/Avalant_1_48_1.jpg","alt":"Avalant 11"},{"src":"CONTENUTI_SITO/Avalant_1_51_1.jpg","alt":"Avalant 12"},{"src":"CONTENUTI_SITO/Avalant_1_56_1.jpg","alt":"Avalant 13"}],"youtube":"https://www.youtube.com/watch?v=bjdXG_o_uzw"},
+      {"titolo":"Adria_Campaign2025","anno":"2025","cliente":"Adria Mobil","tipo":"Commercial","descrizione":"For this project, I planned and executed the aerial drone footage, helping to lend a sense of spaciousness and dynamism to the campaign images.","galleria":[],"youtube":"https://www.youtube.com/watch?v=Ei_UJrNIuQk"},
+      {"titolo":"Avalant_Victoria","anno":"2024","cliente":"Avalant","tipo":"Music Video","descrizione":"A music video I directed for the artist Avalant.","galleria":[],"youtube":"https://www.youtube.com/watch?v=bjdXG_o_uzw"},
       {"titolo":"OBL_LaNotteIn30Libri","anno":"2023","cliente":"Associazione Obliquo","tipo":"Social Campaign","descrizione":"A social media campaign I directed for Associazione Obliquo live event.","galleria":[],"youtube":null},
       {"titolo":"CoraleManiaghese","anno":"2025","cliente":"Corale Maniaghese","tipo":"Music Video","descrizione":"Music video directed for Corale Maniaghese.","galleria":[],"youtube":"https://www.youtube.com/watch?v=IxJbFSY1M0Q"},
       {"titolo":"Falmec_SICAM2025","anno":"2025","cliente":"Falmec","tipo":"Social","descrizione":"A video created to showcase Falmec's participation in the SICAM Pordenone 2025 trade show.","galleria":[],"youtube":null},
       {"titolo":"Julien_Chopin","anno":"2024","cliente":"Julien Chopin","tipo":"Spot / Commercial","descrizione":"A portfolio project draws inspiration from the timeless elegance of Domaine Julien Chopin.","galleria":[],"youtube":"https://www.youtube.com/watch?v=P4OJ4Yx6IkQ"},
-      {"titolo":"Donne_di_Seta","anno":"2024","cliente":"Comune di Maniago","tipo":"Documentary","descrizione":"A documentary directed by me and produced by the Comune di Maniago.","galleria":[{"src":"CONTENUTI_SITO/Donne_di_seta.png","alt":"Donne di Seta 1"},{"src":"CONTENUTI_SITO/Donne_di_seta_2.png","alt":"Donne di Seta 2"},{"src":"CONTENUTI_SITO/Donne_di_seta_3.png","alt":"Donne di Seta 3"},{"src":"CONTENUTI_SITO/DonneSeta_sc2_2_36_1.png","alt":"Donne di Seta 4"},{"src":"CONTENUTI_SITO/DonneSeta_sc2_3_7_1.png","alt":"Donne di Seta 5"},{"src":"CONTENUTI_SITO/DonneSetaInterviste_1_18_1.png","alt":"Donne di Seta 6"},{"src":"CONTENUTI_SITO/DonneSetaInterviste_1_49_1.png","alt":"Donne di Seta 7"}],"youtube":"https://www.youtube.com/watch?v=UxYCdC0NLc8"},
-      {"titolo":"P.P.P.","anno":"2021","cliente":"Antonio Pauletta","tipo":"Fiction","descrizione":"A project created for Antonio Pauletta to help him apply for an artist residency in Portugal.","galleria":[{"src":"CONTENUTI_SITO/Pasolini_1_2_1.png","alt":"P.P.P. 1"},{"src":"CONTENUTI_SITO/Pasolini_1_3_1.png","alt":"P.P.P. 2"},{"src":"CONTENUTI_SITO/Pasolini_1_5_1.png","alt":"P.P.P. 3"},{"src":"CONTENUTI_SITO/Pasolini_1_6_1.png","alt":"P.P.P. 4"},{"src":"CONTENUTI_SITO/Pasolini_1_6_2.png","alt":"P.P.P. 5"}],"youtube":null},
+      {"titolo":"Donne_di_Seta","anno":"2024","cliente":"Comune di Maniago","tipo":"Documentary","descrizione":"A documentary directed by me and produced by the Comune di Maniago.","galleria":[],"youtube":"https://www.youtube.com/watch?v=UxYCdC0NLc8"},
+      {"titolo":"P.P.P.","anno":"2021","cliente":"Antonio Pauletta","tipo":"Fiction","descrizione":"A project created for Antonio Pauletta to help him apply for an artist residency in Portugal.","galleria":[],"youtube":null},
       {"titolo":"LaFormaDelleEmozioni_OBL","anno":"2023","cliente":"Associazione Obliquo","tipo":"Documentary","descrizione":"A documentary directed by me and produced by Associazione Obliquo.","galleria":[],"youtube":"https://www.youtube.com/watch?v=ftisFfY8br0"},
-      {"titolo":"Dentag_IDEM2018","anno":"2018","cliente":"Dentag Maniago","tipo":"Social AD","descrizione":"Project created for Dentag Maniago to be used during the IDEM 2018 trade show.","galleria":[],"youtube":null}
-    ]
-    PROJECTS = fallback.map(p => ({
-      title: p.titolo, year: p.anno, client: p.cliente,
-      type: p.tipo, body: p.descrizione, gallery: p.galleria,
-      youtube: p.youtube || null
-    }));
-    applyLang(LANG);
+      {"titolo":"Dentag_IDEM2018","anno":"2018","cliente":"Dentag Maniago","tipo":"Social AD","descrizione":"Project created for Dentag Maniago to be used during the IDEM 2018 trade show.","galleria":[],"youtube":null},
+      {"titolo":"Falmec_SICAM2026","anno":"2026","cliente":"Falmec","tipo":"Social/B2C","descrizione":"A video created to showcase Falmec's participation in the SICAM Pordenone 2026 trade show.","galleria":[],"youtube":null},
+      {"titolo":"Dolomia_OpenDay2026","anno":"2026","cliente":"Acqua Dolomia","tipo":"Social","descrizione":"The video story of the Dolomia Open Day.","galleria":[],"youtube":null}
+    ];
+    applyOrder(fallback.map(mapProject));
   }
+
+  // Applica la lingua salvata a tutta l'interfaccia una volta caricati i dati
+  applyLang(LANG);
 }
 
-let current = 0, total = 12, drawerOpen = false, panelOpen = false, isTransitioning = false;
+let current = 0, total = 12, drawerOpen = false, panelOpen = false, isTransitioning = false, gridOpen = false;
 let currentDrawerIdx = null;
 let soundOn = false, userInteracted = false;
 
-const slides = document.querySelectorAll('.slide');
+let slides = Array.from(document.querySelectorAll('.slide'));
 const counter = document.getElementById('slide-counter');
 const navNext = document.getElementById('nav-next');
 const navPrev = document.getElementById('nav-prev');
@@ -1183,6 +1328,7 @@ function goTo(idx) {
     : randomSrc(nextSlide);
   delete nextSlide.dataset.preloadSrc;
   delete nextSlide.dataset.lazy;
+  slides.forEach((sl, i) => sl.classList.toggle('active', i === nextIdx));
   if (srcObj) loadSlideMedia(nextSlide, srcObj);
 
   nextSlide.style.transition = 'none';
@@ -1220,7 +1366,8 @@ navNext.addEventListener('click', next);
 navPrev.addEventListener('click', prev);
 
 document.addEventListener('keydown', e => {
-  if (drawerOpen || panelOpen) return;
+  if (e.key === 'Escape' && gridOpen && !drawerOpen && !panelOpen) { closeGrid(); return; }
+  if (drawerOpen || panelOpen || gridOpen) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev();
   if (e.key === 'Escape') { closeDrawer(); closePanel(); }
@@ -1228,7 +1375,7 @@ document.addEventListener('keydown', e => {
 
 let _wt=0,_wa=0;
 document.addEventListener('wheel', e => {
-  if(drawerOpen||panelOpen) return;
+  if(drawerOpen||panelOpen||gridOpen) return;
   const now=Date.now(); if(now-_wt>500)_wa=0; _wt=now;
   _wa+=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
   if(Math.abs(_wa)>80){_wa>0?next():prev();_wa=0;}
@@ -1237,7 +1384,7 @@ document.addEventListener('wheel', e => {
 let _tx=0,_ty=0,_tt=0,_tf=false;
 document.addEventListener('touchstart',e=>{_tx=e.touches[0].clientX;_ty=e.touches[0].clientY;_tt=Date.now();_tf=false;},{passive:true});
 document.addEventListener('touchend',e=>{
-  if(drawerOpen||panelOpen||_tf)return;
+  if(drawerOpen||panelOpen||gridOpen||_tf)return;
   const dx=e.changedTouches[0].clientX-_tx, dy=e.changedTouches[0].clientY-_ty;
   const thr=Date.now()-_tt<300?25:50; _tf=true;
   if(Math.abs(dy)>=Math.abs(dx)){if(dy<-thr)next();else if(dy>thr)prev();}
@@ -1339,7 +1486,7 @@ document.addEventListener('mousemove', e => {
   cursor.style.left = e.clientX + 'px';
   cursor.style.top = e.clientY + 'px';
   const vw = window.innerWidth;
-  if ((e.clientX > vw * 0.6 || e.clientX < vw * 0.4) && !drawerOpen && !panelOpen) {
+  if ((e.clientX > vw * 0.6 || e.clientX < vw * 0.4) && !drawerOpen && !panelOpen && !gridOpen) {
     document.body.classList.add('hovering-nav');
     document.body.classList.remove('hovering-ui');
     cursorLabel.textContent = 'SCROLL';
@@ -1384,11 +1531,189 @@ document.addEventListener('touchstart', function iosAutoplayFix() {
   document.removeEventListener('touchstart', iosAutoplayFix);
 }, { once: true, passive: true });
 
-// ── Init posizioni
-slides.forEach((s, i) => {
-  s.style.transition = 'none';
-  s.style.transform = i === 0 ? 'translateY(0)' : 'translateY(100%)';
-  s.style.pointerEvents = i === 0 ? 'all' : 'none';
+// ── Posizioni delle slide (richiamata anche dopo il riordino)
+function layoutSlides() {
+  slides.forEach((s, i) => {
+    s.style.transition = 'none';
+    s.style.transform = i === current ? 'translateY(0)' : 'translateY(100%)';
+    s.style.pointerEvents = i === current ? 'all' : 'none';
+  });
+}
+layoutSlides();
+
+// ── VISTA GRIGLIA ───────────────────────────────────────────────────────────
+const gridView = document.getElementById('grid-view');
+const gridWrap = document.getElementById('grid-wrap');
+const viewToggle = document.getElementById('view-toggle');
+const iconGrid = document.getElementById('icon-grid');
+const iconSlides = document.getElementById('icon-slides');
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+let previewTimer = null, previewCard = null, gridPausedAudio = false;
+
+function slideVideos(slide) {
+  try { return JSON.parse(slide.dataset.videos || '[]'); } catch (e) { return []; }
+}
+
+// Miniatura: campo "miniatura" del JSON se presente, altrimenti quella creata da Bunny per il primo video
+function slideThumb(slide, p) {
+  if (p && p.thumb) return p.thumb;
+  const list = slideVideos(slide);
+  const m = list.length && String(list[0]).match(/^(https?:\/\/[^/]+\/[^/]+)\/playlist\.m3u8/i);
+  return m ? m[1] + '/thumbnail.jpg' : null;
+}
+
+function updateViewToggle() {
+  if (!viewToggle) return;
+  const label = gridOpen ? tui('view_slides', 'Vista a slide') : tui('view_grid', 'Vista a griglia');
+  viewToggle.setAttribute('aria-label', label);
+  viewToggle.title = label;
+  viewToggle.setAttribute('aria-pressed', gridOpen ? 'true' : 'false');
+  if (iconGrid) iconGrid.style.display = gridOpen ? 'none' : '';
+  if (iconSlides) iconSlides.style.display = gridOpen ? '' : 'none';
+}
+
+function stopCardPreview() {
+  clearTimeout(previewTimer);
+  if (!previewCard) return;
+  const { vid, hls } = previewCard;
+  previewCard = null;
+  if (hls) hls.destroy();
+  vid.pause();
+  vid.removeAttribute('src');
+  vid.load();
+  vid.remove();
+}
+
+// Anteprima muta al passaggio del mouse (stesso sistema HLS delle slide, qualità adattata alla scheda)
+function startCardPreview(card) {
+  stopCardPreview();
+  const slide = slides[+card.dataset.idx];
+  if (!slide) return;
+  const list = slideVideos(slide);
+  if (!list.length) return;
+  const src = list[Math.floor(Math.random() * list.length)];
+  const seekTo = slide.dataset.seek ? parseFloat(slide.dataset.seek) : 0;
+  const vid = document.createElement('video');
+  vid.muted = true; vid.loop = true; vid.playsInline = true;
+  vid.setAttribute('playsinline', '');
+  const media = card.querySelector('.gc-media');
+  if (!media) return;
+  media.appendChild(vid);
+  previewCard = { card, vid, hls: null };
+  const show = () => {
+    if (seekTo) { try { vid.currentTime = seekTo; } catch (e) {} }
+    vid.play().then(() => vid.classList.add('on')).catch(() => {});
+  };
+  if (vid.canPlayType('application/vnd.apple.mpegurl')) {
+    vid.src = src;
+    vid.addEventListener('loadeddata', show, { once: true });
+  } else if (window.Hls && Hls.isSupported()) {
+    const hls = new Hls({ capLevelToPlayerSize: true, startLevel: 0, maxBufferLength: 6 });
+    previewCard.hls = hls;
+    hls.loadSource(src);
+    hls.attachMedia(vid);
+    hls.on(Hls.Events.MANIFEST_PARSED, show);
+  } else {
+    stopCardPreview();
+  }
+}
+
+function buildGrid() {
+  if (!gridWrap) return;
+  stopCardPreview();
+  gridWrap.innerHTML = '';
+  slides.forEach((slide, i) => {
+    const p = PROJECTS[i];
+    if (!p) return;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'grid-card' + (i === current ? ' current' : '');
+    card.dataset.idx = i;
+    card.setAttribute('aria-label', p.title);
+
+    const media = document.createElement('div');
+    media.className = 'gc-media';
+    const thumb = slideThumb(slide, p);
+    if (thumb) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = thumb;
+      img.addEventListener('error', () => img.remove());   // se la miniatura non carica resta la scheda scura
+      media.appendChild(img);
+    }
+    const shade = document.createElement('div');
+    shade.className = 'gc-shade';
+    const info = document.createElement('div');
+    info.className = 'gc-info';
+    const title = document.createElement('div');
+    title.className = 'gc-title';
+    title.textContent = p.title;
+    const meta = document.createElement('div');
+    meta.className = 'gc-meta';
+    meta.textContent = [p.year, p.client, t(p.type)].filter(Boolean).join(' · ');
+    info.append(title, meta);
+    card.append(media, shade, info);
+
+    card.addEventListener('click', () => closeGrid(i));
+    card.addEventListener('mouseenter', () => {
+      document.body.classList.add('hovering-ui');
+      document.body.classList.remove('hovering-nav');
+      if (canHover) { clearTimeout(previewTimer); previewTimer = setTimeout(() => startCardPreview(card), 180); }
+    });
+    card.addEventListener('mouseleave', () => {
+      document.body.classList.remove('hovering-ui');
+      if (canHover) stopCardPreview();
+    });
+    gridWrap.appendChild(card);
+  });
+}
+
+function openGrid() {
+  if (gridOpen) return;
+  if (drawerOpen) closeDrawer();
+  if (panelOpen) closePanel();
+  gridOpen = true;
+  // ferma il video della slide corrente e l'eventuale audio, per non consumare risorse dietro la griglia
+  const vid = slides[current] && slides[current].querySelector('video');
+  if (vid) vid.pause();
+  const aa = document.getElementById('avalant-audio');
+  gridPausedAudio = !!(aa && !aa.paused);
+  if (gridPausedAudio) aa.pause();
+  gridWrap.querySelectorAll('.grid-card').forEach((c, i) => c.classList.toggle('current', i === current));
+  gridView.classList.add('open');
+  gridView.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('grid-mode');
+  updateViewToggle();
+  const cur = gridWrap.querySelector('.grid-card.current');
+  if (cur) cur.scrollIntoView({ block: 'center' });
+}
+
+function closeGrid(idx) {
+  if (!gridOpen) return;
+  gridOpen = false;
+  stopCardPreview();
+  gridView.classList.remove('open');
+  gridView.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('grid-mode');
+  updateViewToggle();
+  if (typeof idx === 'number' && idx !== current && !isTransitioning) {
+    gridPausedAudio = false;
+    goTo(idx);               // goTo avvia il video della nuova slide e resetta l'audio
+    return;
+  }
+  // stessa slide (o nessuna scelta): riprende da dove era
+  const vid = slides[current] && slides[current].querySelector('video');
+  if (vid && vid.paused) vid.play().catch(() => {});
+  const aa = document.getElementById('avalant-audio');
+  if (gridPausedAudio && aa && slides[current].dataset.syncAudio === 'true') aa.play().catch(() => {});
+  gridPausedAudio = false;
+}
+
+if (viewToggle) viewToggle.addEventListener('click', e => {
+  e.stopPropagation();
+  if (gridOpen) closeGrid(); else openGrid();
 });
 
 // Toggle lingua
@@ -1397,14 +1722,16 @@ document.getElementById('lang-btn').addEventListener('click', () => {
 });
 
 async function init() {
+  updateSoundBtn();
+  // Legge contenuti.json e ordina le slide PRIMA di scegliere la prima da riprodurre
+  try { await loadProjects(); } catch (e) { console.error('loadProjects:', e); }
+  rail.classList.add('ready');
+  slides.forEach((s, i) => { if (i > 0) s.dataset.lazy = 'true'; });
   const src0 = randomSrc(slides[0]);
   if (src0) loadSlideMedia(slides[0], src0);
-  slides.forEach((s, i) => { if (i > 0) s.dataset.lazy = 'true'; });
-  updateSoundBtn();
   counter.textContent = pad(0) + ' / ' + pad(total - 1);
   preloadAdjacentSlide(1);
   preloadAdjacentSlide(total - 1);
-  loadProjects();
 }
 // hls.js è caricato con defer: gli script deferred sono garantiti eseguiti
 // prima di DOMContentLoaded, quindi qui window.Hls è sicuramente disponibile
