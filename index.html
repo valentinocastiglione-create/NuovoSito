@@ -627,6 +627,8 @@
     outline-offset: -1px;
     transition: outline-color 0.2s;
   }
+  .grid-wrap.fill { max-width: none; }
+  .grid-wrap.fill .grid-card { aspect-ratio: auto; height: 100%; }
   .grid-card.current { outline-color: rgba(255,255,255,0.55); }
   .grid-card:focus-visible { outline-color: #fff; }
   .gc-media { position: absolute; inset: 0; }
@@ -1618,6 +1620,45 @@ function startCardPreview(card) {
   }
 }
 
+// Adatta la griglia allo schermo: sceglie colonne e righe in modo che le schede riempiano
+// tutto lo spazio disponibile (senza caselle vuote, se possibile) con proporzioni vicine al 16:9.
+// Con molti progetti, dove le schede diventerebbero troppo piccole, torna alla griglia scorrevole.
+function layoutGrid() {
+  if (!gridView || !gridWrap) return;
+  const n = gridWrap.children.length;
+  if (!n) return;
+  const cs = getComputedStyle(gridView);
+  const availW = gridView.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const availH = Math.floor(gridView.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+  const gap = parseFloat(getComputedStyle(gridWrap).columnGap) || 10;
+  const minH = window.innerWidth <= 768 ? 84 : 120;
+  let best = null;
+  for (let c = 1; c <= n; c++) {
+    const rows = Math.ceil(n / c), empty = rows * c - n;
+    const w = (availW - (c - 1) * gap) / c;
+    const h = (availH - (rows - 1) * gap) / rows;
+    if (w < 140 || h < minH) continue;
+    const score = Math.abs(Math.log((w / h) / (16 / 9))) + empty * 0.5;
+    if (!best || score < best.score) best = { c, rows, score };
+  }
+  if (best) {
+    gridWrap.classList.add('fill');
+    gridWrap.style.gridTemplateColumns = 'repeat(' + best.c + ', 1fr)';
+    gridWrap.style.gridTemplateRows = 'repeat(' + best.rows + ', 1fr)';
+    gridWrap.style.height = availH + 'px';
+  } else {
+    gridWrap.classList.remove('fill');
+    gridWrap.style.gridTemplateColumns = '';
+    gridWrap.style.gridTemplateRows = '';
+    gridWrap.style.height = '';
+  }
+}
+let gridResizeRaf = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(gridResizeRaf);
+  gridResizeRaf = requestAnimationFrame(layoutGrid);
+});
+
 function buildGrid() {
   if (!gridWrap) return;
   stopCardPreview();
@@ -1668,6 +1709,7 @@ function buildGrid() {
     });
     gridWrap.appendChild(card);
   });
+  layoutGrid();
 }
 
 function openGrid() {
@@ -1682,6 +1724,7 @@ function openGrid() {
   gridPausedAudio = !!(aa && !aa.paused);
   if (gridPausedAudio) aa.pause();
   gridWrap.querySelectorAll('.grid-card').forEach((c, i) => c.classList.toggle('current', i === current));
+  layoutGrid();
   gridView.classList.add('open');
   gridView.setAttribute('aria-hidden', 'false');
   document.body.classList.add('grid-mode');
