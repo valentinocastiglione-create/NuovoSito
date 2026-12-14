@@ -248,7 +248,23 @@
                 "en": "Project created for Dentag Maniago to be used during the IDEM 2018 trade show."
             },
             "galleria": []
-        }
+        } ,
+{
+"titolo": "Falmec_SICAM2026",
+"anno": "2026",
+"cliente": "Falmec",
+"tipo": {
+"it": "Social/B2C",
+"en": "Social/B2C"
+},
+"descrizione": {
+"it": "Un video realizzato per raccontare la partecipazione di Falmec alla fiera SICAM Pordenone 2026. Il progetto mette in luce prodotti, atmosfera e presenza dell'azienda all'evento con un taglio dinamico e professionale.",
+"en": "A video created to showcase Falmec's participation in the SICAM Pordenone 2025 trade show.
+We captured their first appearance at SICAM 2025 through a video that goes beyond simply depicting a space: it captures a vision of the contemporary kitchen."
+},
+"galleria": []
+}
+
     ],
     "profilo": {
         "nome": "Valentino Castiglione",
