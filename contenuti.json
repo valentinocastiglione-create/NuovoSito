@@ -3,7 +3,7 @@
         {
             "titolo": "Adria_Campaign2025",
             "anno": "2025",
-            "ordine": 5,
+            "ordine": 1,
             "cliente": "Adria Mobil",
             "tipo": {
                 "it": "Commercial",
@@ -19,7 +19,7 @@
         {
             "titolo": "Avalant_Victoria",
             "anno": "2024",
-            "ordine": 6,
+            "ordine": 2,
             "cliente": "Avalant",
             "tipo": {
                 "it": "Music Video",
@@ -88,7 +88,7 @@
         {
             "titolo": "OBL_LaNotteIn30Libri",
             "anno": "2023",
-            "ordine": 9,
+            "ordine": 8,
             "cliente": "Associazione Obliquo",
             "tipo": {
                 "it": "Campagna Social",
@@ -103,7 +103,7 @@
         {
             "titolo": "CoraleManiaghese",
             "anno": "2025",
-            "ordine": 4,
+            "ordine": 6,
             "cliente": "Corale Maniaghese",
             "tipo": {
                 "it": "Music Video",
@@ -119,7 +119,7 @@
         {
             "titolo": "Falmec_SICAM2025",
             "anno": "2025",
-            "ordine": 3,
+            "ordine": 9,
             "cliente": "Falmec",
             "tipo": {
                 "it": "Social",
@@ -134,7 +134,7 @@
         {
             "titolo": "Julien_Chopin",
             "anno": "2024",
-            "ordine": 7,
+            "ordine": 5,
             "cliente": "Julien Chopin",
             "tipo": {
                 "it": "Spot / Commercial",
@@ -150,7 +150,7 @@
         {
             "titolo": "Donne_di_Seta",
             "anno": "2024",
-            "ordine": 8,
+            "ordine": 10,
             "cliente": "Comune di Maniago",
             "tipo": {
                 "it": "Documentario",
@@ -195,7 +195,7 @@
         {
             "titolo": "P.P.P.",
             "anno": "2021",
-            "ordine": 11,
+            "ordine": 12,
             "cliente": "Antonio Pauletta",
             "tipo": {
                 "it": "Fiction",
@@ -231,7 +231,7 @@
         {
             "titolo": "LaFormaDelleEmozioni_OBL",
             "anno": "2023",
-            "ordine": 10,
+            "ordine": 7,
             "cliente": "Associazione Obliquo",
             "tipo": {
                 "it": "Documentario",
@@ -247,7 +247,7 @@
         {
             "titolo": "Dentag_IDEM2018",
             "anno": "2018",
-            "ordine": 12,
+            "ordine": 11,
             "cliente": "Dentag Maniago",
             "tipo": {
                 "it": "Social AD",
@@ -262,7 +262,7 @@
         {
             "titolo": "Falmec_SICAM2026",
             "anno": "2026",
-            "ordine": 2,
+            "ordine": 3,
             "cliente": "Falmec",
             "tipo": {
                 "it": "Social/B2C",
@@ -277,7 +277,7 @@
         {
             "titolo": "Dolomia_OpenDay2026",
             "anno": "2026",
-            "ordine": 1,
+            "ordine": 4,
             "cliente": "Acqua Dolomia",
             "tipo": {
                 "it": "Social",
