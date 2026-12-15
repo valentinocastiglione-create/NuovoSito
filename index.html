@@ -1097,14 +1097,16 @@ function loadSlideMedia(slide, srcObj) {
   }
 
   // Safari/iOS supportano HLS nativamente — nessun bisogno di hls.js
-  if (vid.canPlayType('application/vnd.apple.mpegurl')) {
+  if (useNativeHls(vid)) {
     vid.src = src;
     vid.addEventListener('loadedmetadata', afterReady, { once: true });
   } else if (window.Hls && Hls.isSupported()) {
     const hls = new Hls({
-      capLevelToPlayerSize: false,
-      startLevel: 0,        // parte dalla qualità più bassa per un avvio istantaneo
-      abrEwmaFastLive: 2.0, // sale di qualità più rapidamente una volta partito
+      capLevelToPlayerSize: false,       // mai limitare la qualità alla dimensione del riquadro
+      startLevel: -1,                    // scelta automatica...
+      abrEwmaDefaultEstimate: 12000000,  // ...partendo dall'ipotesi di una connessione veloce (12 Mbps): parte subito in alta qualità e scende da solo se la rete è lenta
+      abrEwmaFastVoD: 2.0,               // (video registrati) stima la banda più in fretta
+      abrBandWidthUpFactor: 0.85,        // sale di qualità con meno margine
     });
     vid._hls = hls;
     hls.loadSource(src);
@@ -1117,6 +1119,16 @@ function loadSlideMedia(slide, srcObj) {
     vid.src = src;
     vid.addEventListener('loadedmetadata', afterReady, { once: true });
   }
+}
+
+// Player nativo solo su Safari/iPhone/iPad. Chrome, Edge e Firefox usano hls.js: così la qualità
+// (partenza in alta definizione, salita automatica) la decidiamo noi e non il player del browser.
+function useNativeHls(vid) {
+  if (!vid.canPlayType('application/vnd.apple.mpegurl')) return false;
+  const ua = navigator.userAgent;
+  const apple = /iPad|iPhone|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(ua)) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return apple || !(window.Hls && Hls.isSupported());
 }
 
 function randomSrc(slide) {
@@ -1781,7 +1793,7 @@ function startCardPreview(card) {
     if (seekTo) { try { vid.currentTime = seekTo; } catch (e) {} }
     vid.play().then(() => vid.classList.add('on')).catch(() => {});
   };
-  if (vid.canPlayType('application/vnd.apple.mpegurl')) {
+  if (useNativeHls(vid)) {
     vid.src = src;
     vid.addEventListener('loadeddata', show, { once: true });
   } else if (window.Hls && Hls.isSupported()) {
