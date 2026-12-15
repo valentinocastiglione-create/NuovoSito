@@ -660,12 +660,53 @@
   .gc-info { position: absolute; left: 14px; right: 14px; bottom: 11px; pointer-events: none; }
   .gc-title { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.3; }
   .gc-meta { font-size: 10px; letter-spacing: 0.04em; color: rgba(242,242,242,0.7); margin-top: 3px; }
+  #filter-btn {
+    position: relative;
+    width: 38px; height: 38px; padding: 0; justify-content: center;
+    background: rgba(0,0,0,0.92); color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px; cursor: pointer; transition: opacity 0.2s;
+  }
+  #filter-btn[hidden], #filter-badge[hidden], .grid-empty[hidden] { display: none; }
+  #filter-btn:hover { opacity: 0.75; }
+  #filter-btn svg { display: block; }
+  #filter-btn[aria-expanded="true"] { background: #dcdcdc; color: #000; }
+  #filter-badge {
+    position: absolute; top: -4px; right: -4px;
+    min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box;
+    border-radius: 8px; background: #dcdcdc; color: #000;
+    font: 600 9px/16px 'Poppins', sans-serif; text-align: center;
+  }
+  #filter-btn[aria-expanded="true"] #filter-badge { background: #000; color: #fff; }
+  #filter-panel {
+    position: fixed; top: 68px; right: 20px; z-index: 210;
+    width: 236px; box-sizing: border-box; padding: 16px 18px 12px;
+    background: rgba(10,10,10,0.97); color: var(--fg);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    font-family: 'Poppins', sans-serif;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+  }
+  #filter-panel.open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.2s; }
+  .fp-group { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+  .fp-group legend { padding: 0; margin-bottom: 4px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,242,242,0.5); }
+  .fp-opt { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 12.5px; letter-spacing: 0.03em; cursor: pointer; }
+  .fp-opt input { accent-color: #dcdcdc; width: 15px; height: 15px; margin: 0; cursor: pointer; flex: none; }
+  .fp-opt em { margin-left: auto; font-style: normal; font-size: 10px; color: rgba(242,242,242,0.4); }
+  .fp-reset { display: block; margin: 0; padding: 4px 0; background: none; border: none; font: 400 11px 'Poppins', sans-serif; color: rgba(242,242,242,0.65); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .fp-reset:disabled { opacity: 0.3; text-decoration: none; cursor: default; }
+  .grid-empty { max-width: 1600px; margin: 40px auto 0; text-align: center; font-size: 13px; letter-spacing: 0.04em; color: rgba(242,242,242,0.6); }
+  .grid-card[hidden] { display: none; }
   body.grid-mode #slide-counter { opacity: 0; }
   @media (max-width: 768px) {
     #view-toggle { position: fixed; top: 62px; right: 12px; width: 28px; height: 28px; }
     #view-toggle svg { width: 14px; height: 14px; }
     #grid-view { padding: 104px 12px 24px; }
     .grid-wrap { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    #filter-btn { position: fixed; top: 62px; right: 46px; width: 28px; height: 28px; }
+    #filter-btn svg { width: 14px; height: 14px; }
+    #filter-panel { top: 98px; right: 12px; width: 214px; }
     .grid-card { border-radius: 8px; }
     .gc-info { left: 9px; right: 9px; bottom: 7px; }
     .gc-title { font-size: 10px; letter-spacing: 0.02em; }
@@ -811,6 +852,10 @@
 
 <!-- TOP-RIGHT CONTROLS (lang + sound) -->
 <div id="top-controls">
+  <button id="filter-btn" class="chip" aria-label="Filtri" title="Filtri" aria-haspopup="true" aria-expanded="false" aria-controls="filter-panel" hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4"/></svg>
+    <span id="filter-badge" hidden></span>
+  </button>
   <button id="view-toggle" class="chip" aria-label="Vista a griglia" title="Vista a griglia" aria-pressed="false">
     <svg id="icon-grid" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg>
     <svg id="icon-slides" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="display:none"><rect x="1.5" y="3" width="13" height="10"/></svg>
@@ -822,6 +867,8 @@
   </button>
   <button id="sound-btn" class="chip">SOUND</button>
 </div>
+
+<div id="filter-panel" role="group" aria-label="Filtri"></div>
 
 <!-- SIDE PANEL -->
 <aside id="side-panel">
@@ -871,7 +918,7 @@
 <div id="backdrop"></div>
 
 <!-- GRID VIEW -->
-<div id="grid-view" aria-hidden="true"><div class="grid-wrap" id="grid-wrap"></div></div>
+<div id="grid-view" aria-hidden="true"><div class="grid-wrap" id="grid-wrap"></div><p class="grid-empty" id="grid-empty" hidden></p></div>
 
 <!-- PROJECT RAIL -->
 <main id="rail">
@@ -974,7 +1021,7 @@
 </div></div>
 </section>
 
-<section class="slide" data-index="11" data-videos='["https://vz-90ccff20-99b.b-cdn.net/06a05e09-1857-4c8f-bcd5-949562d9f327/playlist.m3u8"]'>
+<section class="slide" data-index="11" data-videos='["https://vz-90ccff20-99b.b-cdn.net/01acf030-9b42-4068-b43b-1d78e401e7d9/playlist.m3u8"]'>
 <div class="slide-bg"></div><video class="slide-media" autoplay loop playsinline muted preload="auto"></video>
 <div class="vignette"></div>
 <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
@@ -1232,7 +1279,7 @@ function applyOrder(list) {
   secs.forEach(sl => {
     if (used.has(sl)) return;
     const c = sl.querySelector('.slide-title-chip');
-    items.push({ p: { title: c ? c.textContent.trim() : '', year: '', client: '', type: '', body: '', gallery: [], youtube: null, thumb: null, order: null }, sl, i: 1000 + items.length });
+    items.push({ p: { title: c ? c.textContent.trim() : '', year: '', client: '', type: '', body: '', gallery: [], youtube: null, thumb: null, tags: [], order: null }, sl, i: 1000 + items.length });
   });
   const key = x => (x.p.order == null ? Infinity : x.p.order);
   items.sort((a, b) => {
@@ -1266,6 +1313,7 @@ function mapProject(p) {
     gallery: p.galleria,
     youtube: p.youtube || null,
     thumb: p.miniatura || null,
+    tags: Array.isArray(p.tag) ? p.tag.map(x => String(x).trim()).filter(Boolean) : [],
     order: ord
   };
 }
@@ -1397,6 +1445,7 @@ navNext.addEventListener('click', next);
 navPrev.addEventListener('click', prev);
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && filterOpen) { setFilterPanel(false); return; }
   if (e.key === 'Escape' && gridOpen && !drawerOpen && !panelOpen) { closeGrid(); return; }
   if (drawerOpen || panelOpen || gridOpen) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
@@ -1580,6 +1629,103 @@ const iconGrid = document.getElementById('icon-grid');
 const iconSlides = document.getElementById('icon-slides');
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 let previewTimer = null, previewCard = null, gridPausedAudio = false;
+const filterBtn = document.getElementById('filter-btn');
+const filterPanel = document.getElementById('filter-panel');
+const filterBadge = document.getElementById('filter-badge');
+const gridEmpty = document.getElementById('grid-empty');
+let activeTags = new Set();                 // vuoto = tutti i progetti
+let filterOpen = false;
+// Gruppi del pannello. Dentro un gruppo i tag sono alternativi (OR), tra gruppi si combinano (AND).
+// Tag nuovi aggiunti nel JSON finiscono in fondo al primo gruppo.
+const TAG_GROUPS = [
+  { key: 'filter_type', fallback: 'Tipo', ids: ['documentario', 'fiction', 'social-ad', 'music-video'] },
+  { key: 'filter_audience', fallback: 'Pubblico', ids: ['b2b', 'b2c'] }
+];
+
+function tagLabel(id) {
+  const key = 'tag_' + id.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
+  if (UI && UI[key]) return t(UI[key]);
+  return id.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function filterGroups() {
+  const found = new Set();
+  PROJECTS.forEach(p => (p.tags || []).forEach(x => found.add(x)));
+  const known = new Set(TAG_GROUPS.flatMap(g => g.ids));
+  const extra = Array.from(found).filter(x => !known.has(x)).sort();
+  return TAG_GROUPS
+    .map((g, i) => ({ key: g.key, fallback: g.fallback, ids: g.ids.filter(x => found.has(x)).concat(i === 0 ? extra : []) }))
+    .filter(g => g.ids.length);
+}
+
+function setFilterPanel(open) {
+  filterOpen = !!open;
+  if (filterPanel) filterPanel.classList.toggle('open', filterOpen);
+  if (filterBtn) filterBtn.setAttribute('aria-expanded', filterOpen ? 'true' : 'false');
+}
+
+function buildFilterPanel() {
+  if (!filterPanel || !filterBtn) return;
+  const groups = filterGroups();
+  const valid = new Set(groups.flatMap(g => g.ids));
+  activeTags = new Set(Array.from(activeTags).filter(x => valid.has(x)));
+  filterPanel.innerHTML = '';
+  if (!groups.length) { filterBtn.hidden = true; setFilterPanel(false); return; }
+  filterBtn.hidden = false;
+  const lbl = tui('filter_btn', 'Filtri');
+  filterBtn.setAttribute('aria-label', lbl); filterBtn.title = lbl; filterPanel.setAttribute('aria-label', lbl);
+  groups.forEach(g => {
+    const fs = document.createElement('fieldset');
+    fs.className = 'fp-group';
+    const lg = document.createElement('legend');
+    lg.textContent = tui(g.key, g.fallback);
+    fs.appendChild(lg);
+    g.ids.forEach(id => {
+      const lab = document.createElement('label');
+      lab.className = 'fp-opt';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.value = id; cb.checked = activeTags.has(id);
+      cb.addEventListener('change', () => { if (cb.checked) activeTags.add(id); else activeTags.delete(id); applyFilter(true); });
+      const sp = document.createElement('span');
+      sp.textContent = tagLabel(id);
+      const n = document.createElement('em');
+      n.textContent = PROJECTS.filter(p => p.tags && p.tags.includes(id)).length;
+      lab.append(cb, sp, n);
+      fs.appendChild(lab);
+    });
+    filterPanel.appendChild(fs);
+  });
+  const reset = document.createElement('button');
+  reset.type = 'button'; reset.className = 'fp-reset';
+  reset.textContent = tui('filter_reset', 'Azzera filtri');
+  reset.addEventListener('click', () => {
+    activeTags.clear();
+    filterPanel.querySelectorAll('input[type=checkbox]').forEach(i => { i.checked = false; });
+    applyFilter(true);
+  });
+  filterPanel.appendChild(reset);
+}
+
+// Mostra solo le schede che rispettano i filtri (le slide restano tutte)
+function applyFilter(scrollTop) {
+  stopCardPreview();
+  const groups = filterGroups();
+  const match = p => !activeTags.size || groups.every(g => {
+    const sel = g.ids.filter(id => activeTags.has(id));
+    return !sel.length || sel.some(id => p && p.tags && p.tags.includes(id));
+  });
+  let visible = 0;
+  gridWrap.querySelectorAll('.grid-card').forEach(c => {
+    c.hidden = !match(PROJECTS[+c.dataset.idx]);
+    if (!c.hidden) visible++;
+  });
+  if (gridEmpty) { gridEmpty.hidden = visible > 0; gridEmpty.textContent = tui('filter_empty', 'Nessun progetto corrisponde ai filtri scelti.'); }
+  if (filterBadge) { filterBadge.hidden = !activeTags.size; filterBadge.textContent = activeTags.size; }
+  const rs = filterPanel && filterPanel.querySelector('.fp-reset');
+  if (rs) rs.disabled = !activeTags.size;
+  layoutGrid();
+  if (scrollTop) gridView.scrollTop = 0;
+}
 
 function slideVideos(slide) {
   try { return JSON.parse(slide.dataset.videos || '[]'); } catch (e) { return []; }
@@ -1654,8 +1800,8 @@ function startCardPreview(card) {
 // Con molti progetti, dove le schede diventerebbero troppo piccole, torna alla griglia scorrevole.
 function layoutGrid() {
   if (!gridView || !gridWrap) return;
-  const n = gridWrap.children.length;
-  if (!n) return;
+  const n = Array.from(gridWrap.children).filter(c => !c.hidden).length;
+  if (!n) { gridWrap.style.height = ''; gridWrap.style.width = ''; return; }
   const cs = getComputedStyle(gridView);
   const availW = gridView.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const availH = Math.floor(gridView.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
@@ -1668,8 +1814,32 @@ function layoutGrid() {
     const h = (availH - (rows - 1) * gap) / rows;
     if (w < 140 || h < minH) continue;
     const score = Math.abs(Math.log((w / h) / (16 / 9))) + empty * 0.5;
-    if (!best || score < best.score) best = { c, rows, score };
+    if (!best || score < best.score) best = { c, rows, score, w, h };
   }
+  gridWrap.style.width = '';
+  // Con pochi progetti (es. 2 documentari) le schede riempite sarebbero quasi quadrate o troppo allungate:
+  // in quel caso restano in 16:9, della massima dimensione possibile, centrate.
+  if (best && (best.w / best.h > 2.4 || best.w / best.h < 1.35 || best.w > 640)) {
+    let cm = null;
+    for (let c = 1; c <= n; c++) {
+      const rows = Math.ceil(n / c);
+      const cw = Math.min(640, (availW - (c - 1) * gap) / c, ((availH - (rows - 1) * gap) / rows) * 16 / 9);
+      if (cw < 140) continue;
+      const sc = cw * cw * Math.pow(n / (rows * c), 2);
+      if (!cm || sc >= cm.sc) cm = { c, cw: Math.floor(cw), sc };
+    }
+    if (cm) {
+      const ww = cm.c * cm.cw + (cm.c - 1) * gap;
+      gridWrap.classList.remove('fill');
+      gridWrap.style.gridTemplateColumns = 'repeat(' + cm.c + ', ' + cm.cw + 'px)';
+      gridWrap.style.gridTemplateRows = '';
+      gridWrap.style.height = '';
+      gridWrap.style.width = ww + 'px';
+      gridWrap.style.maxWidth = 'none';
+      return;
+    }
+  }
+  gridWrap.style.maxWidth = '';
   if (best) {
     gridWrap.classList.add('fill');
     gridWrap.style.gridTemplateColumns = 'repeat(' + best.c + ', 1fr)';
@@ -1691,6 +1861,7 @@ window.addEventListener('resize', () => {
 function buildGrid() {
   if (!gridWrap) return;
   stopCardPreview();
+  buildFilterPanel();
   gridWrap.innerHTML = '';
   slides.forEach((slide, i) => {
     const p = PROJECTS[i];
@@ -1738,7 +1909,7 @@ function buildGrid() {
     });
     gridWrap.appendChild(card);
   });
-  layoutGrid();
+  applyFilter(false);
 }
 
 function openGrid() {
@@ -1765,6 +1936,7 @@ function openGrid() {
 function closeGrid(idx) {
   if (!gridOpen) return;
   gridOpen = false;
+  setFilterPanel(false);
   stopCardPreview();
   gridView.classList.remove('open');
   gridView.setAttribute('aria-hidden', 'true');
@@ -1783,6 +1955,13 @@ function closeGrid(idx) {
   gridPausedAudio = false;
 }
 
+if (filterBtn) filterBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (!gridOpen) { openGrid(); setFilterPanel(true); } else setFilterPanel(!filterOpen);
+});
+document.addEventListener('pointerdown', e => {
+  if (filterOpen && !filterPanel.contains(e.target) && !filterBtn.contains(e.target)) setFilterPanel(false);
+});
 if (viewToggle) viewToggle.addEventListener('click', e => {
   e.stopPropagation();
   if (gridOpen) closeGrid(); else openGrid();
