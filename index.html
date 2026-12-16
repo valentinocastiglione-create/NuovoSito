@@ -1012,7 +1012,7 @@
     </div></div>
   </section>
 
-<section class="slide" data-index="10" data-videos='["https://vz-90ccff20-99b.b-cdn.net/c8691eb4-c4c7-4b33-8353-c2e922744cd1/playlist.m3u8","https://vz-90ccff20-99b.b-cdn.net/e135bde6-b94e-4867-a8d9-524647560261/playlist.m3u8"]'>
+<section class="slide" data-index="10" data-videos='["https://vz-90ccff20-99b.b-cdn.net/f43ee9ac-6cb0-4906-bf85-af5c1b437161/playlist.m3u8","https://vz-90ccff20-99b.b-cdn.net/a07142a5-28d4-4938-8b95-22d1810272a1/playlist.m3u8"]'>
 <div class="slide-bg"></div><video class="slide-media" autoplay loop playsinline muted preload="auto"></video>
 <div class="vignette"></div>
 <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
@@ -1021,7 +1021,7 @@
 </div></div>
 </section>
 
-<section class="slide" data-index="11" data-videos='["https://vz-90ccff20-99b.b-cdn.net/01acf030-9b42-4068-b43b-1d78e401e7d9/playlist.m3u8"]'>
+<section class="slide" data-index="11" data-videos='["https://vz-90ccff20-99b.b-cdn.net/645a29e3-2e31-4fac-a62b-ed61d1782865/playlist.m3u8"]'>
 <div class="slide-bg"></div><video class="slide-media" autoplay loop playsinline muted preload="auto"></video>
 <div class="vignette"></div>
 <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
@@ -1892,7 +1892,8 @@ function buildGrid() {
       img.alt = '';
       img.loading = 'lazy';
       img.decoding = 'async';
-      img.src = thumb;
+      img.dataset.src = thumb;                 // le miniature si scaricano solo quando apri la griglia (non all'avvio)
+      if (gridOpen) { img.src = thumb; img.removeAttribute('data-src'); }
       img.addEventListener('error', () => img.remove());   // se la miniatura non carica resta la scheda scura
       media.appendChild(img);
     }
@@ -1935,6 +1936,7 @@ function openGrid() {
   const aa = document.getElementById('avalant-audio');
   gridPausedAudio = !!(aa && !aa.paused);
   if (gridPausedAudio) aa.pause();
+  gridWrap.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
   gridWrap.querySelectorAll('.grid-card').forEach((c, i) => c.classList.toggle('current', i === current));
   layoutGrid();
   gridView.classList.add('open');
