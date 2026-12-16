@@ -157,11 +157,11 @@
   .panel-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    padding: 40px 24px 28px 24px;
+    padding: 58px 24px 28px 24px;
     gap: 0;
   }
   .panel-cell { padding: 16px 20px 20px 0; }
-  .panel-cell:nth-child(even) {
+  .panel-cell.right {
     padding-left: 24px;
     padding-right: 0;
     border-left: 1px solid rgba(0,0,0,0.1);
@@ -361,9 +361,10 @@
     }
     .panel-grid {
       grid-template-columns: 1fr;
-      padding: 16px 20px 24px;
+      padding: 66px 20px 24px;
     }
-    .panel-cell:nth-child(even) {
+    .panel-cell:first-child { padding-right: 56px; }   /* lascia libero lo spazio dei pulsanti filtro/griglia */
+    .panel-cell.right {
       padding-left: 0;
       border-left: none;
       border-top: 1px solid rgba(0,0,0,0.1);
@@ -874,11 +875,10 @@
 <aside id="side-panel">
   <div class="panel-grid">
     <div class="panel-cell">
-      <p class="panel-name">Valentino Castiglione</p>
       <p class="panel-role">Director &amp; Cinematographer / Drone Cinematographer</p>
       <div class="panel-meta"><span>1994</span><span>Story Lover</span><span>Venice</span></div>
     </div>
-    <div class="panel-cell">
+    <div class="panel-cell right">
       <h2 class="panel-label" data-key="statement_label">Statement</h2>
       <p class="panel-text">Directing is about a vision.. and i can see you deep in your soul.</p>
     </div>
@@ -892,7 +892,7 @@
         <li>Bachelor Degree @ [Multimedia Science &amp; Technology]</li>
       </ul>
     </div>
-    <div class="panel-cell">
+    <div class="panel-cell right">
       <h2 class="panel-label" data-key="services_label">Services</h2>
       <ul class="panel-list">
         <li>Film Directing</li>
@@ -911,7 +911,7 @@
         <li><a href="https://www.instagram.com/valentinocastiglione/" target="_blank" rel="noreferrer">Instagram</a></li>
       </ul>
     </div>
-    <div class="panel-cell"></div>
+    <div class="panel-cell right"></div>
   </div>
 </aside>
 
