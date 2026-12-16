@@ -1640,7 +1640,7 @@ const viewToggle = document.getElementById('view-toggle');
 const iconGrid = document.getElementById('icon-grid');
 const iconSlides = document.getElementById('icon-slides');
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-let previewTimer = null, previewCard = null, gridPausedAudio = false;
+let previewTimer = null, gridPausedAudio = false;
 const filterBtn = document.getElementById('filter-btn');
 const filterPanel = document.getElementById('filter-panel');
 const filterBadge = document.getElementById('filter-badge');
@@ -1761,34 +1761,50 @@ function updateViewToggle() {
   if (iconSlides) iconSlides.style.display = gridOpen ? '' : 'none';
 }
 
-function stopCardPreview() {
-  clearTimeout(previewTimer);
-  if (!previewCard) return;
-  const { vid, hls } = previewCard;
-  previewCard = null;
-  if (hls) hls.destroy();
-  vid.pause();
-  vid.removeAttribute('src');
-  vid.load();
-  vid.remove();
+const cardPreviews = new Map();   // scheda -> { vid, hls }
+let previewRefreshTimer = 0;
+const reduceMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const autoPreviewOn = () => !reduceMotionMQ.matches && !(navigator.connection && navigator.connection.saveData);
+const MAX_PREVIEWS = canHover ? 12 : 4;   // su telefono meno video insieme, per risparmiare dati e batteria
+
+// Ferma l'anteprima di una scheda (o di tutte, senza argomento)
+function stopCardPreview(card) {
+  if (!card) {
+    clearTimeout(previewTimer); clearTimeout(previewRefreshTimer);
+    Array.from(cardPreviews.keys()).forEach(stopCardPreview);
+    return;
+  }
+  const p = cardPreviews.get(card);
+  if (!p) return;
+  cardPreviews.delete(card);
+  if (p.hls) p.hls.destroy();
+  p.vid.pause();
+  p.vid.removeAttribute('src');
+  p.vid.load();
+  p.vid.remove();
 }
 
-// Anteprima muta al passaggio del mouse (stesso sistema HLS delle slide, qualità adattata alla scheda)
+// Anteprima muta in loop nella scheda (stesso sistema HLS delle slide, qualità bassa adattata alla scheda)
 function startCardPreview(card) {
-  stopCardPreview();
+  if (cardPreviews.has(card)) return;
   const slide = slides[+card.dataset.idx];
   if (!slide) return;
   const list = slideVideos(slide);
   if (!list.length) return;
-  const src = list[Math.floor(Math.random() * list.length)];
+  const src = list[0];
   const seekTo = slide.dataset.seek ? parseFloat(slide.dataset.seek) : 0;
+  const media = card.querySelector('.gc-media');
+  if (!media) return;
   const vid = document.createElement('video');
   vid.muted = true; vid.loop = true; vid.playsInline = true;
   vid.setAttribute('playsinline', '');
-  const media = card.querySelector('.gc-media');
-  if (!media) return;
   media.appendChild(vid);
-  previewCard = { card, vid, hls: null };
+  const entry = { vid, hls: null };
+  cardPreviews.set(card, entry);
+  if (seekTo) {   // il loop riparte dal punto scelto (salta i primi secondi, es. neri)
+    vid.loop = false;
+    vid.addEventListener('ended', () => { try { vid.currentTime = seekTo; vid.play().catch(() => {}); } catch (e) {} });
+  }
   const show = () => {
     if (seekTo) { try { vid.currentTime = seekTo; } catch (e) {} }
     vid.play().then(() => vid.classList.add('on')).catch(() => {});
@@ -1797,14 +1813,36 @@ function startCardPreview(card) {
     vid.src = src;
     vid.addEventListener('loadeddata', show, { once: true });
   } else if (window.Hls && Hls.isSupported()) {
-    const hls = new Hls({ capLevelToPlayerSize: true, startLevel: 0, maxBufferLength: 6 });
-    previewCard.hls = hls;
+    const hls = new Hls({ capLevelToPlayerSize: true, startLevel: 0, maxBufferLength: 6, maxMaxBufferLength: 10 });
+    entry.hls = hls;
     hls.loadSource(src);
     hls.attachMedia(vid);
     hls.on(Hls.Events.MANIFEST_PARSED, show);
+    hls.on(Hls.Events.ERROR, (ev, d) => { if (d && d.fatal) stopCardPreview(card); });
   } else {
-    stopCardPreview();
+    stopCardPreview(card);
   }
+}
+
+// Con la griglia aperta fa partire i video delle schede visibili (max MAX_PREVIEWS) e ferma gli altri
+function scheduleCardPreviews() {
+  clearTimeout(previewRefreshTimer);
+  previewRefreshTimer = setTimeout(refreshCardPreviews, 350);
+}
+function refreshCardPreviews() {
+  if (!gridOpen || document.hidden) { stopCardPreview(); return; }
+  if (!autoPreviewOn()) return;   // con "riduci animazioni" o risparmio dati resta l'anteprima al passaggio del mouse
+  const vr = gridView.getBoundingClientRect();
+  const vis = Array.from(gridWrap.querySelectorAll('.grid-card')).filter(c => {
+    if (c.hidden) return false;
+    const r = c.getBoundingClientRect();
+    return r.bottom > vr.top + 20 && r.top < vr.bottom - 20 && r.right > vr.left && r.left < vr.right;
+  }).slice(0, MAX_PREVIEWS);
+  Array.from(cardPreviews.keys()).forEach(c => { if (!vis.includes(c)) stopCardPreview(c); });
+  vis.forEach((c, i) => {
+    if (cardPreviews.has(c)) return;
+    setTimeout(() => { if (gridOpen && !c.hidden && !cardPreviews.has(c)) startCardPreview(c); }, i * 120);   // partenza scaglionata
+  });
 }
 
 // Adatta la griglia allo schermo: sceglie colonne e righe in modo che le schede riempiano
@@ -1870,6 +1908,12 @@ window.addEventListener('resize', () => {
   gridResizeRaf = requestAnimationFrame(layoutGrid);
 });
 
+// ogni volta che la griglia si ridisegna (apertura, filtri, ridimensionamento) aggiorna i video in riproduzione
+const layoutGridBase = layoutGrid;
+layoutGrid = function () { layoutGridBase(); scheduleCardPreviews(); };
+gridView.addEventListener('scroll', scheduleCardPreviews, { passive: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopCardPreview(); else scheduleCardPreviews(); });
+
 function buildGrid() {
   if (!gridWrap) return;
   stopCardPreview();
@@ -1914,11 +1958,11 @@ function buildGrid() {
     card.addEventListener('mouseenter', () => {
       document.body.classList.add('hovering-ui');
       document.body.classList.remove('hovering-nav');
-      if (canHover) { clearTimeout(previewTimer); previewTimer = setTimeout(() => startCardPreview(card), 180); }
+      if (canHover && !autoPreviewOn()) { clearTimeout(previewTimer); previewTimer = setTimeout(() => startCardPreview(card), 180); }
     });
     card.addEventListener('mouseleave', () => {
       document.body.classList.remove('hovering-ui');
-      if (canHover) stopCardPreview();
+      if (canHover && !autoPreviewOn()) stopCardPreview(card);
     });
     gridWrap.appendChild(card);
   });
