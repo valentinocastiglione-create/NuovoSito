@@ -1,0 +1,7 @@
+# File che NON devono essere pubblicati sul sito
+.git
+node_modules
+build-progetti.mjs
+*.bat
+MANUALE-SITO.md
+MANUALE-SITO.pdf
