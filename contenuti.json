@@ -2,8 +2,13 @@
   "progetti": [
     {
       "titolo": "Adria_Campaign2025",
+      "slug": "adriamobil",
+      "nome": {
+        "it": "Adria Mobil Campagna 2025",
+        "en": "Adria Mobil Campaign 2025"
+      },
       "anno": "2025",
-      "ordine": 1,
+      "ordine": 5,
       "cliente": "Adria Mobil",
       "tipo": {
         "it": "Commercial",
@@ -22,8 +27,13 @@
     },
     {
       "titolo": "Avalant_Victoria",
+      "slug": "avalant-victoria-musicvideo",
+      "nome": {
+        "it": "Avalant Victoria",
+        "en": "Avalant Victoria"
+      },
       "anno": "2024",
-      "ordine": 2,
+      "ordine": 6,
       "cliente": "Avalant",
       "tipo": {
         "it": "Music Video",
@@ -95,8 +105,13 @@
     },
     {
       "titolo": "OBL_LaNotteIn30Libri",
+      "slug": "la-notte-in-30-libri",
+      "nome": {
+        "it": "La Notte in 30 Libri",
+        "en": "La Notte in 30 Libri"
+      },
       "anno": "2023",
-      "ordine": 7,
+      "ordine": 9,
       "cliente": "Associazione Obliquo",
       "tipo": {
         "it": "Campagna Social",
@@ -113,8 +128,13 @@
     },
     {
       "titolo": "CoraleManiaghese",
+      "slug": "corale-maniaghese-music-video",
+      "nome": {
+        "it": "Corale Maniaghese",
+        "en": "Corale Maniaghese"
+      },
       "anno": "2025",
-      "ordine": 5,
+      "ordine": 4,
       "cliente": "Corale Maniaghese",
       "tipo": {
         "it": "Music Video",
@@ -133,8 +153,13 @@
     },
     {
       "titolo": "Falmec_SICAM2025",
+      "slug": "falmec-sicam-2025",
+      "nome": {
+        "it": "Falmec alla fiera SICAM 2025",
+        "en": "Falmec at SICAM 2025"
+      },
       "anno": "2025",
-      "ordine": 9,
+      "ordine": 3,
       "cliente": "Falmec",
       "tipo": {
         "it": "Social",
@@ -152,8 +177,13 @@
     },
     {
       "titolo": "Julien_Chopin",
+      "slug": "julien-chopin",
+      "nome": {
+        "it": "Domaine Julien Chopin",
+        "en": "Domaine Julien Chopin"
+      },
       "anno": "2024",
-      "ordine": 6,
+      "ordine": 7,
       "cliente": "Julien Chopin",
       "tipo": {
         "it": "Spot / Commercial",
@@ -172,8 +202,13 @@
     },
     {
       "titolo": "Donne_di_Seta",
+      "slug": "donne-di-seta",
+      "nome": {
+        "it": "Donne di Seta",
+        "en": "Donne di Seta"
+      },
       "anno": "2024",
-      "ordine": 10,
+      "ordine": 8,
       "cliente": "Comune di Maniago",
       "tipo": {
         "it": "Documentario",
@@ -220,8 +255,13 @@
     },
     {
       "titolo": "P.P.P.",
+      "slug": "ppp",
+      "nome": {
+        "it": "P.P.P.",
+        "en": "P.P.P."
+      },
       "anno": "2021",
-      "ordine": 12,
+      "ordine": 11,
       "cliente": "Antonio Pauletta",
       "tipo": {
         "it": "Fiction",
@@ -259,8 +299,13 @@
     },
     {
       "titolo": "LaFormaDelleEmozioni_OBL",
+      "slug": "armando-milani-la-forma-delle-emozioni",
+      "nome": {
+        "it": "La Forma delle Emozioni",
+        "en": "La Forma delle Emozioni"
+      },
       "anno": "2023",
-      "ordine": 8,
+      "ordine": 10,
       "cliente": "Associazione Obliquo",
       "tipo": {
         "it": "Documentario",
@@ -278,8 +323,13 @@
     },
     {
       "titolo": "Dentag_IDEM2018",
+      "slug": "dentag",
+      "nome": {
+        "it": "Dentag alla fiera IDEM 2018",
+        "en": "Dentag at IDEM 2018"
+      },
       "anno": "2018",
-      "ordine": 11,
+      "ordine": 12,
       "cliente": "Dentag Maniago",
       "tipo": {
         "it": "Social AD",
@@ -297,8 +347,13 @@
     },
     {
       "titolo": "Falmec_SICAM2026",
+      "slug": "falmec-sicam-2026",
+      "nome": {
+        "it": "Falmec alla fiera SICAM 2026",
+        "en": "Falmec at SICAM 2026"
+      },
       "anno": "2026",
-      "ordine": 3,
+      "ordine": 2,
       "cliente": "Falmec",
       "tipo": {
         "it": "Social/B2C",
@@ -310,14 +365,19 @@
       ],
       "descrizione": {
         "it": "Un video realizzato per raccontare la partecipazione di Falmec alla fiera SICAM Pordenone 2026. Il progetto mette in luce prodotti, atmosfera e presenza dell'azienda all'evento con un taglio dinamico e professionale.",
-        "en": "A video created to showcase Falmec's participation in the SICAM Pordenone 2025 trade show.We captured their first appearance at SICAM 2025 through a video that goes beyond simply depicting a space: it captures a vision of the contemporary kitchen."
+        "en": "A video created to showcase Falmec's participation in the SICAM Pordenone 2026 trade show. The project highlights the company's products, atmosphere and presence at the event with a dynamic and professional approach."
       },
       "galleria": []
     },
     {
       "titolo": "Dolomia_OpenDay2026",
+      "slug": "dolomia-open-day-2026",
+      "nome": {
+        "it": "Acqua Dolomia Open Day 2026",
+        "en": "Acqua Dolomia Open Day 2026"
+      },
       "anno": "2026",
-      "ordine": 4,
+      "ordine": 1,
       "cliente": "Acqua Dolomia",
       "tipo": {
         "it": "Social",
@@ -505,6 +565,10 @@
     "filter_empty": {
       "it": "Nessun progetto corrisponde ai filtri scelti.",
       "en": "No project matches the selected filters."
+    },
+    "back_projects": {
+      "it": "← Tutti i progetti",
+      "en": "← All projects"
     }
   }
 }
