@@ -123,6 +123,7 @@ const projects = (data.progetti || []).map((p, i) => {
     galleria: Array.isArray(p.galleria) ? p.galleria : [],
     youtube: p.youtube || '', vimeo: p.vimeo || '', personale: !!p.personale, clienteUrl: p.clienteUrl || '', miniatura: p.miniatura || '',
     ruolo: p.ruolo || '',
+    luogo: p.luogo || '',
     crediti: Array.isArray(p.crediti) ? p.crediti : [],
     videos: p.bunny ? [].concat(p.bunny).filter(Boolean) : (videosByTitle.get(String(p.titolo).trim()) || [])   // "bunny": video principale della pagina progetto (la home resta com'è)
   };
@@ -207,6 +208,7 @@ function page(p, idx) {
         genre: typeTags.map(t => tagLabel(t, 'it')),
         creator: { '@type': 'Person', name: 'Valentino Castiglione', url: SITE + '/' },
         ...((p.cliente && !p.personale) ? { sponsor: { '@type': 'Organization', name: p.cliente } } : {}),
+        ...(L(p.luogo, 'it') ? { locationCreated: { '@type': 'Place', name: L(p.luogo, 'it') } } : {}),
         ...(yts.length ? { sameAs: yts.map(y => y.url) } : {})
       },
       {
@@ -418,6 +420,7 @@ ${JSON.stringify(ld, null, 2)}
     <div class="credits">
       ${p.personale ? `<div><b>${bi('Progetto personale', 'Personal project')}</b></div>` : ''}
       ${(p.cliente && !p.personale) ? `<div>${bi('Cliente', 'Client')}: <b>${/^https?:\/\//.test(p.clienteUrl) ? `<a href="${esc(p.clienteUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.cliente)}</a>` : esc(p.cliente)}</b></div>` : ''}
+      ${L(p.luogo, 'it') ? `<div>${bi('Luogo delle riprese', 'Filming location')}: <b>${bi(L(p.luogo, 'it'), L(p.luogo, 'en') || L(p.luogo, 'it'))}</b></div>` : ''}
       ${p.anno ? `<div>${bi('Anno', 'Year')}: <b>${esc(p.anno)}</b></div>` : ''}
       ${ruoloIt ? `<div>${bi('Ruolo', 'Role')}: <b data-it="${esc(ruoloIt)}" data-en="${esc(ruoloEn)}">${esc(ruoloIt)}</b></div>` : ''}
     </div>

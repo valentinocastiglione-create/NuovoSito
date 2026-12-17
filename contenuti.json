@@ -81,7 +81,11 @@
           "link": "https://www.pm2.com/"
         }
       ],
-      "clienteUrl": "https://it.adria-mobil.com/"
+      "clienteUrl": "https://it.adria-mobil.com/",
+      "luogo": {
+        "it": "Isola di Krk (Croazia), Udine e Pordenone (Friuli Venezia Giulia), Slovenia",
+        "en": "Krk Island (Croatia), Udine and Pordenone (Friuli Venezia Giulia), Slovenia"
+      }
     },
     {
       "titolo": "Avalant_Victoria",
@@ -172,7 +176,11 @@
           },
           "nome": "Valentino Castiglione"
         }
-      ]
+      ],
+      "luogo": {
+        "it": "Pordenone, Friuli Venezia Giulia",
+        "en": "Pordenone, Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "OBL_LaNotteIn30Libri",
@@ -227,7 +235,11 @@
         "https://www.youtube.com/watch?v=6EO-6GYaw1Y",
         "https://www.youtube.com/watch?v=NO9NyGDb8Ls"
       ],
-      "clienteUrl": "https://obliquo.org/it"
+      "clienteUrl": "https://obliquo.org/it",
+      "luogo": {
+        "it": "Pordenone, Friuli Venezia Giulia",
+        "en": "Pordenone, Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "CoraleManiaghese",
@@ -340,7 +352,11 @@
           },
           "nome": "Valentino Castiglione"
         }
-      ]
+      ],
+      "luogo": {
+        "it": "Magredi (Pordenone), Friuli Venezia Giulia",
+        "en": "Magredi (Pordenone), Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "Falmec_SICAM2025",
@@ -408,7 +424,11 @@
           "link": "https://www.rugaperissinotto.it/"
         }
       ],
-      "bunny": "https://vz-90ccff20-99b.b-cdn.net/67e96ee4-0f4a-4ab2-9b06-be1dedd7c9cf/playlist.m3u8"
+      "bunny": "https://vz-90ccff20-99b.b-cdn.net/67e96ee4-0f4a-4ab2-9b06-be1dedd7c9cf/playlist.m3u8",
+      "luogo": {
+        "it": "Pordenone Fiere, Friuli Venezia Giulia",
+        "en": "Pordenone Fiere, Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "Julien_Chopin",
@@ -447,7 +467,11 @@
           "nome": "Valentino Castiglione"
         }
       ],
-      "personale": true
+      "personale": true,
+      "luogo": {
+        "it": "Pordenone, Friuli Venezia Giulia",
+        "en": "Pordenone, Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "Donne_di_Seta",
@@ -541,7 +565,11 @@
           },
           "nome": "Valentino Castiglione"
         }
-      ]
+      ],
+      "luogo": {
+        "it": "Vittorio Veneto (Veneto), Pordenone (Friuli Venezia Giulia)",
+        "en": "Vittorio Veneto (Veneto), Pordenone (Friuli Venezia Giulia)"
+      }
     },
     {
       "titolo": "P.P.P.",
@@ -598,7 +626,11 @@
           },
           "nome": "Valentino Castiglione"
         }
-      ]
+      ],
+      "luogo": {
+        "it": "Pordenone, Friuli Venezia Giulia",
+        "en": "Pordenone, Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "LaFormaDelleEmozioni_OBL",
@@ -658,7 +690,11 @@
           "nome": "Valentino Castiglione"
         }
       ],
-      "miniatura": "https://vz-90ccff20-99b.b-cdn.net/d252d06e-1c6f-430e-a4f1-a4dce8d59cea/thumbnail_7ee5c8a5.jpg"
+      "miniatura": "https://vz-90ccff20-99b.b-cdn.net/d252d06e-1c6f-430e-a4f1-a4dce8d59cea/thumbnail_7ee5c8a5.jpg",
+      "luogo": {
+        "it": "Milano, Lombardia",
+        "en": "Milan, Lombardy"
+      }
     },
     {
       "titolo": "Dentag_IDEM2022",
@@ -722,7 +758,11 @@
           "nome": "Valentino Castiglione"
         }
       ],
-      "youtube": "https://www.youtube.com/watch?v=WFfMVoqB0UY"
+      "youtube": "https://www.youtube.com/watch?v=WFfMVoqB0UY",
+      "luogo": {
+        "it": "Pordenone, Friuli Venezia Giulia",
+        "en": "Pordenone, Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "Falmec_SICAM2026",
@@ -769,7 +809,11 @@
           "link": "https://www.rugaperissinotto.it/"
         }
       ],
-      "youtube": "https://www.youtube.com/watch?v=wqYJZgQKHbI"
+      "youtube": "https://www.youtube.com/watch?v=wqYJZgQKHbI",
+      "luogo": {
+        "it": "Pordenone Fiere, Friuli Venezia Giulia",
+        "en": "Pordenone Fiere, Friuli Venezia Giulia"
+      }
     },
     {
       "titolo": "Dolomia_OpenDay2026",
@@ -808,7 +852,11 @@
           "nome": "Valentino Castiglione"
         }
       ],
-      "youtube": "https://www.youtube.com/watch?v=qErzw9Wo6CE"
+      "youtube": "https://www.youtube.com/watch?v=qErzw9Wo6CE",
+      "luogo": {
+        "it": "Cimolais, Friuli Venezia Giulia",
+        "en": "Cimolais, Friuli Venezia Giulia"
+      }
     }
   ],
   "profilo": {
@@ -827,8 +875,8 @@
       ]
     },
     "citta": {
-      "it": "Pordenone;Friuli Venezia Giulia",
-      "en": "Pordenone;Friuli Venezia Giulia"
+      "it": "Friuli Venezia Giulia",
+      "en": "Friuli Venezia Giulia"
     },
     "statement": {
       "it": "Dirigere significa avere una visione.. e io riesco a vederti nel profondo della tua anima.",
