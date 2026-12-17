@@ -2,6 +2,11 @@
   "progetti": [
     {
       "titolo": "Adria_Campaign2025",
+      "slug": "adriamobil",
+      "nome": {
+        "it": "Adria Mobil Campagna 2025",
+        "en": "Adria Mobil Campaign 2025"
+      },
       "anno": "2025",
       "ordine": 1,
       "cliente": "Adria Mobil",
@@ -14,14 +19,77 @@
         "b2c"
       ],
       "descrizione": {
-        "it": "Per questo progetto ho pianificato ed eseguito le riprese aeree con drone, contribuendo a dare un senso di spaziosità e dinamismo alle immagini della campagna. Il mio lavoro ci ha permesso di catturare dall'alto l'equilibrio tra lusso, comfort e vita all'aria aperta, offrendo una prospettiva unica che ha valorizzato efficacemente il concept creativo.",
-        "en": "For this project, I planned and executed the aerial drone footage, helping to lend a sense of spaciousness and dynamism to the campaign images. My work allowed us to capture the balance between luxury, comfort, and outdoor living from above, offering a unique perspective that effectively highlighted the creative concept."
+        "it": "Per la campagna 2025 di Adria Mobil, prodotta da CromoStudio per l'agenzia PM2 di Udine, mi sono occupato delle riprese aeree con drone e dei setup luci, come second DOP.\n\nIl mio lavoro dall'alto ha dato spaziosità e dinamismo alle immagini della campagna, catturando l'equilibrio tra lusso, comfort e vita all'aria aperta che il concept creativo voleva raccontare.",
+        "en": "For Adria Mobil's 2025 campaign, produced by CromoStudio for the PM2 agency in Udine, I handled the aerial drone footage and the lighting setups, working as second DOP.\n\nMy work from above gave the campaign images a sense of space and dynamism, capturing the balance between luxury, comfort and outdoor living that the creative concept set out to tell."
       },
-      "galleria": [],
-      "youtube": "https://www.youtube.com/watch?v=Ei_UJrNIuQk"
+      "galleria": [
+        {
+          "src": "CONTENUTI_SITO/Adria_1_1_1.webp",
+          "alt": "Ripresa aerea con drone: roulotte trainata da un SUV bianco su una strada costiera affacciata sul mare, per la campagna Adria Mobil 2025"
+        },
+        {
+          "src": "CONTENUTI_SITO/Adria_1_13_1.webp",
+          "alt": "Ripresa con drone di un'auto che traina una piccola roulotte su una strada tortuosa in un prato di montagna, con due parapendio nel cielo"
+        },
+        {
+          "src": "CONTENUTI_SITO/Adria_1_11_1.webp",
+          "alt": "Roulotte moderna con profilo luminoso in una valle alpina al tramonto, con una coppia all'esterno e un SUV blu agganciato"
+        },
+        {
+          "src": "CONTENUTI_SITO/Adria_1_12_1.webp",
+          "alt": "Una coppia cammina verso una baia, con la roulotte bianca e il SUV parcheggiati sulla spiaggia di ghiaia"
+        },
+        {
+          "src": "CONTENUTI_SITO/Adria_2_1_1.webp",
+          "alt": "Ripresa zenitale con drone di un'auto che traina una piccola roulotte lungo una curva di strada tra i prati"
+        }
+      ],
+      "youtube": [
+        "https://www.youtube.com/watch?v=MedLPGnODt4",
+        {
+          "url": "https://www.youtube.com/watch?v=yaZep0hZS3M",
+          "miniatura": "https://vz-90ccff20-99b.b-cdn.net/b0e9d2e6-5468-4bef-b6e9-d5d16047af38/thumbnail.jpg"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=345NCK0UACk",
+          "miniatura": "https://vz-90ccff20-99b.b-cdn.net/77b1c96d-04b6-434e-9629-a8b53a9e4b58/thumbnail.jpg"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=QE_2BjAsTFI",
+          "miniatura": "https://vz-90ccff20-99b.b-cdn.net/27cda2f4-b4bd-457b-9218-fd604696fc83/thumbnail.jpg"
+        }
+      ],
+      "ruolo": {
+        "it": "Dronista / Second DOP",
+        "en": "Drone operator / Second DOP"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "CromoStudio",
+          "link": "https://cromostudio.it/"
+        },
+        {
+          "ruolo": {
+            "it": "Agenzia",
+            "en": "Agency"
+          },
+          "nome": "PM2, Udine",
+          "link": "https://www.pm2.com/"
+        }
+      ],
+      "clienteUrl": "https://it.adria-mobil.com/"
     },
     {
       "titolo": "Avalant_Victoria",
+      "slug": "avalant-victoria-musicvideo",
+      "nome": {
+        "it": "Avalant Victoria",
+        "en": "Avalant Victoria"
+      },
       "anno": "2024",
       "ordine": 3,
       "cliente": "Avalant",
@@ -34,8 +102,8 @@
         "fiction"
       ],
       "descrizione": {
-        "it": "Un music video che ho diretto per l'artista Avalant. L'intenzione del compositore con questo brano è ricreare un momento specifico: uno di astrazione e viaggio mentale. Per trasmettere visivamente questa idea, ho scelto forme geometriche e palette cromatiche capaci di evocare quel senso di distacco dalla realtà — un linguaggio visivo che interagisce con le sonorità Synthwave della musica, diventandone però il vero protagonista. Colori, movimenti e composizioni visive guidano lo spettatore attraverso diversi livelli di astrazione, rendendo l'esperienza percettiva qualcosa di autonomo e immediato, ancora prima che la musica entri in gioco.\n\nVai su YouTube, cercalo e ascoltalo.",
-        "en": "A music video I directed for the artist Avalant. The composer's intention with this track is to recreate a specific moment: one of abstraction and mental journey. To visually convey this idea, I chose geometric shapes and color palettes capable of evoking that sense of detachment from reality—a visual language that interacts with the Synthwave sounds of the music, yet becomes its true protagonist. Colors, movements, and visual compositions guide the viewer through different levels of abstraction, making the perceptual experience something autonomous and immediate, even before the music comes into play.\n\nGo to YouTube, look it up, and give it a listen."
+        "it": "Un music video che ho ideato, diretto e montato per l'artista Avalant. L'intenzione del compositore con questo brano è ricreare un momento specifico: uno di astrazione e viaggio mentale. Per trasmettere visivamente questa idea, ho scelto forme geometriche e palette cromatiche capaci di evocare quel senso di distacco dalla realtà — un linguaggio visivo che interagisce con le sonorità Synthwave della musica, diventandone però il vero protagonista. Colori, movimenti e composizioni visive guidano lo spettatore attraverso diversi livelli di astrazione, rendendo l'esperienza percettiva qualcosa di autonomo e immediato, ancora prima che la musica entri in gioco.\n\nVai su YouTube, cercalo e ascoltalo.",
+        "en": "A music video I conceived, directed and edited for the artist Avalant. The composer's intention with this track is to recreate a specific moment: one of abstraction and mental journey. To visually convey this idea, I chose geometric shapes and color palettes capable of evoking that sense of detachment from reality—a visual language that interacts with the Synthwave sounds of the music, yet becomes its true protagonist. Colors, movements, and visual compositions guide the viewer through different levels of abstraction, making the perceptual experience something autonomous and immediate, even before the music comes into play.\n\nGo to YouTube, look it up, and give it a listen."
       },
       "galleria": [
         {
@@ -91,10 +159,28 @@
           "alt": "Immagine Avalant Victoria — rosso scuro e nero astratto"
         }
       ],
-      "youtube": "https://www.youtube.com/watch?v=bjdXG_o_uzw"
+      "youtube": "https://www.youtube.com/watch?v=bjdXG_o_uzw",
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ]
     },
     {
       "titolo": "OBL_LaNotteIn30Libri",
+      "slug": "la-notte-in-30-libri",
+      "nome": {
+        "it": "La Notte in 30 Libri",
+        "en": "La Notte in 30 Libri"
+      },
       "anno": "2023",
       "ordine": 9,
       "cliente": "Associazione Obliquo",
@@ -106,13 +192,50 @@
         "social-ad"
       ],
       "descrizione": {
-        "it": "Una campagna social che ho diretto per l'evento dal vivo dell'Associazione Obliquo. Il progetto racconta la notte come luogo — uno spazio di riflessione, immaginazione e scoperta attraverso i libri. Ho curato la direzione creativa e la produzione video dei contenuti pensati per accompagnare e promuovere l'iniziativa culturale, costruendo un'identità visiva coerente e riconoscibile per la comunicazione dell'evento.",
+        "it": "Una campagna social che ho diretto per l'evento dal vivo dell'Associazione Obliquo. «La notte in 30 libri» ha esplorato una nuova forma di racconto costruita attorno a una selezione di oltre trenta volumi. I visitatori indossavano cuffie che trasmettevano paesaggi sonori ASMR, mentre proiezioni fotografiche li circondavano, intrecciando livelli visivi e sonori in un'unica esperienza coerente.\n\nIl risultato è stato un viaggio immersivo in atmosfere notturne e oniriche, plasmato dall'interazione di fotolibri, opere illustrate, saggi e suono: ogni elemento rafforzava gli altri, confondendo il confine tra leggere, vedere e sognare.\n\nPer questo evento sono stato anche live video director, curando la regia visiva in tempo reale della performance.",
         "en": "A social media campaign I directed for Associazione Obliquo live event. “La notte in 30 libri” explored a new form of storytelling built around a curated collection of over thirty volumes. Visitors wore headphones delivering ASMR soundscapes while photographic projections surrounded them, weaving together visual and auditory layers into a single, cohesive experience. The result was an immersive journey through nocturnal and dreamlike atmospheres, shaped by the interplay of photobooks, illustrated works, essays, and sound — each element reinforcing the others to blur the line between reading, seeing, and dreaming.\n\nFor this event, I also served as live video director, overseeing the real-time visual direction of the performance."
       },
-      "galleria": []
+      "galleria": [
+        {
+          "src": "CONTENUTI_SITO/OBL_Notte_1_2_2.webp",
+          "alt": "Profilo di un volto in controluce, immerso in una luce magenta, su sfondo scuro"
+        },
+        {
+          "src": "CONTENUTI_SITO/OBL_Notte_1_3_1.webp",
+          "alt": "Primo piano di un volto di donna con orecchini, in una luce blu intensa, con una metà in ombra"
+        },
+        {
+          "src": "CONTENUTI_SITO/OBL_Notte_1_1_3.webp",
+          "alt": "Una mano si muove su libri e fotografie sparsi su un tavolo, in luce rossa; in primo piano il libro «The Night as a Place»"
+        }
+      ],
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ],
+      "youtube": [
+        "https://www.youtube.com/watch?v=GPTNYV8BmKg",
+        "https://www.youtube.com/watch?v=6EO-6GYaw1Y",
+        "https://www.youtube.com/watch?v=NO9NyGDb8Ls"
+      ],
+      "clienteUrl": "https://obliquo.org/it"
     },
     {
       "titolo": "CoraleManiaghese",
+      "slug": "corale-maniaghese-music-video",
+      "nome": {
+        "it": "Corale Maniaghese",
+        "en": "Corale Maniaghese"
+      },
       "anno": "2025",
       "ordine": 5,
       "cliente": "Corale Maniaghese",
@@ -125,14 +248,107 @@
         "fiction"
       ],
       "descrizione": {
-        "it": "Music video diretto per la Corale Maniaghese, in cui tradizione corale e linguaggio cinematografico si incontrano.",
-        "en": "Music video directed for Corale Maniaghese.\nA single, long take that offers an authentic glimpse into the simple yet profound rural and family life of the last century."
+        "it": "Music video diretto per la Corale Maniaghese, in cui tradizione corale e linguaggio cinematografico si incontrano.\n\nUn unico piano sequenza che offre uno sguardo autentico sulla vita rurale e familiare, semplice e profonda, del secolo scorso. Ho curato le riprese e il montaggio del video.",
+        "en": "Music video directed for Corale Maniaghese, where choral tradition and cinematic language meet.\n\nA single, long take that offers an authentic glimpse into the simple yet profound rural and family life of the last century. I handled the filming and editing of the video."
       },
-      "galleria": [],
-      "youtube": "https://www.youtube.com/watch?v=IxJbFSY1M0Q"
+      "galleria": [
+        {
+          "src": "CONTENUTI_SITO/Coro_1_13_1.webp",
+          "alt": "Primo piano della Corale Maniaghese: coristi vestiti di bianco su un prato al sole, con una cantante in primo piano a bocca aperta"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_1_1_2.webp",
+          "alt": "Un uomo con cappello dal nastro rosso e gilet di lana regge una falce al tramonto, con le montagne sullo sfondo"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_1_1_3.webp",
+          "alt": "L'uomo con la falce visto di spalle guarda verso un gruppo di persone in costume che lavorano nel prato al tramonto"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_1_1_4.webp",
+          "alt": "Contadini in costume tradizionale con falci e ceste di vimini attraversano il prato; una donna porta un bambino sulle spalle"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_1_1_5.webp",
+          "alt": "Un gruppo in abiti d'epoca cammina di spalle nell'erba alta verso le montagne, tra falci, forconi e ceste"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_1_1_6.webp",
+          "alt": "Scena di fienagione in controluce: i figuranti falciano e raccolgono nel prato, con la valle illuminata dal tramonto"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_1_12_1.webp",
+          "alt": "La Corale Maniaghese al completo, vestita di bianco, posa in un prato verde con le balle di fieno sullo sfondo"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_1.webp",
+          "alt": "Backstage: i figuranti in costume tradizionale camminano nell'erba alta verso le montagne al tramonto durante le riprese"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_2.webp",
+          "alt": "Backstage sul set: la cinepresa su treppiede in primo piano e i figuranti in costume che attendono sul sentiero, con un membro della troupe in primo piano"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_3.webp",
+          "alt": "Backstage: i coristi vestiti di bianco attendono accanto al grande telo diffusore, con il sole basso sul prato e il cavalletto sulla scaletta",
+          "focus": "50% 72%"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_4.webp",
+          "alt": "Backstage: un operatore in piedi su una scaletta regola la cinepresa su treppiede, in controluce al tramonto, con i coristi in lontananza",
+          "focus": "50% 50%"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_5.webp",
+          "alt": "Backstage: i coristi si radunano accanto ai pannelli diffusori mentre l'operatore sulla scaletta prepara la ripresa, con il sole all'orizzonte"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_6.webp",
+          "alt": "Backstage: il set nel prato con telo diffusore, pannello riflettente e cinepresa su una scaletta, e il gruppo dei coristi in attesa",
+          "focus": "50% 62%"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_7.webp",
+          "alt": "Backstage: l'operatore sulla scaletta regola la cinepresa su treppiede, con il gruppo dei coristi in lontananza nel prato",
+          "focus": "50% 40%"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_8.webp",
+          "alt": "Backstage: i coristi vestiti di bianco si dispongono nel prato davanti alle montagne durante le prove"
+        },
+        {
+          "src": "CONTENUTI_SITO/Coro_backstage_9.webp",
+          "alt": "Backstage: i coristi di spalle nel prato, in controluce davanti al sole che tramonta sulle montagne"
+        }
+      ],
+      "youtube": [
+        "https://www.youtube.com/watch?v=IxJbFSY1M0Q",
+        {
+          "url": "https://www.youtube.com/watch?v=fXfNqEsNEPc",
+          "miniatura": "CONTENUTI_SITO/Coro_1_13_1.webp"
+        }
+      ],
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ]
     },
     {
       "titolo": "Falmec_SICAM2025",
+      "slug": "falmec-sicam-2025",
+      "nome": {
+        "it": "Falmec alla fiera SICAM 2025",
+        "en": "Falmec at SICAM 2025"
+      },
       "anno": "2025",
       "ordine": 6,
       "cliente": "Falmec",
@@ -148,10 +364,59 @@
         "it": "Un video realizzato per raccontare la partecipazione di Falmec alla fiera SICAM Pordenone 2025. Il progetto mette in luce prodotti, atmosfera e presenza dell'azienda all'evento con un taglio dinamico e professionale.",
         "en": "A video created to showcase Falmec's participation in the SICAM Pordenone 2025 trade show.\nWe captured their first appearance at SICAM 2025 through a video that goes beyond simply depicting a space: it captures a vision of the contemporary kitchen.\nA debut shaped by a clear vision: to design spaces where surfaces, volumes, and materials interact to create a cohesive, functional, and truly modern living environment."
       },
-      "galleria": []
+      "galleria": [
+        {
+          "src": "CONTENUTI_SITO/Falmec_1_2_1.webp",
+          "alt": "Isola di una cucina Falmec allo stand SICAM 2025: basi chiare, piano grigio, cappa da piano con luci LED e fiori in primo piano",
+          "verticale": true
+        },
+        {
+          "src": "CONTENUTI_SITO/Falmec_1_17_1.webp",
+          "alt": "Cucina lineare dello stand con ante scure e basi chiare, mensole illuminate, vasi e piano cottura a induzione",
+          "verticale": true
+        },
+        {
+          "src": "CONTENUTI_SITO/Falmec_1_18_1.webp",
+          "alt": "Dettaglio sul piano di lavoro: taglieri in legno con laccio in cuoio e cappa da piano nera con sportello aperto",
+          "verticale": true
+        },
+        {
+          "src": "CONTENUTI_SITO/Falmec_1_25_1.webp",
+          "alt": "Piano cottura a induzione con due cappe da piano luminose e mensola in ottone con luce LED sotto il bordo",
+          "verticale": true
+        }
+      ],
+      "clienteUrl": "https://www.falmec.com/it-it/",
+      "ruolo": {
+        "it": "Riprese e montaggio",
+        "en": "Filming and editing"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        },
+        {
+          "ruolo": {
+            "it": "Agenzia",
+            "en": "Agency"
+          },
+          "nome": "ruga.perissinotto",
+          "link": "https://www.rugaperissinotto.it/"
+        }
+      ],
+      "youtube": "https://youtube.com/shorts/A2tlZXWkl4Y"
     },
     {
       "titolo": "Julien_Chopin",
+      "slug": "julien-chopin",
+      "nome": {
+        "it": "Domaine Julien Chopin",
+        "en": "Domaine Julien Chopin"
+      },
       "anno": "2024",
       "ordine": 8,
       "cliente": "Julien Chopin",
@@ -164,14 +429,33 @@
         "b2c"
       ],
       "descrizione": {
-        "it": "Un progetto di portfolio ispirato all'eleganza senza tempo di Domaine Julien Chopin.",
-        "en": "A portfolio project draws inspiration from the timeless elegance of Domaine Julien Chopin, exploring the power of sharing: moments frozen in time, experiences that sparkle."
+        "it": "Un video portfolio non commissionato, ispirato all'eleganza senza tempo di Domaine Julien Chopin, che esplora il potere della condivisione: momenti congelati nel tempo, esperienze che brillano.\n\nHo curato la regia e il montaggio.",
+        "en": "An uncommissioned portfolio video drawing inspiration from the timeless elegance of Domaine Julien Chopin, exploring the power of sharing: moments frozen in time, experiences that sparkle.\n\nI handled the direction and editing."
       },
       "galleria": [],
-      "youtube": "https://www.youtube.com/watch?v=P4OJ4Yx6IkQ"
+      "youtube": "https://www.youtube.com/watch?v=qR0lo4FU8cI",
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ],
+      "personale": true
     },
     {
       "titolo": "Donne_di_Seta",
+      "slug": "donne-di-seta",
+      "nome": {
+        "it": "Donne di seta – Un intreccio di storie al femminile",
+        "en": "Donne di seta – Un intreccio di storie al femminile"
+      },
       "anno": "2024",
       "ordine": 10,
       "cliente": "Comune di Maniago",
@@ -183,8 +467,8 @@
         "documentario"
       ],
       "descrizione": {
-        "it": "Un documentario diretto da me e prodotto dal Comune di Maniago. L'opera racconta storie legate al territorio e alla sua eredità, con uno sguardo sensibile e rigoroso.",
-        "en": "A documentary directed by me and produced by the Comune di Maniago. The documentary \"Donne di seta - Un intreccio di storie al femminile\" explores the connection between the silk industry and the work carried out by young women within this sector.\nThrough firsthand accounts and archival footage, the film reveals the crucial and often overlooked role of silk workers in the production of one of the world's finest fabrics."
+        "it": "Un documentario diretto da me e prodotto dal Comune di Maniago, attualmente in lavorazione. «Donne di seta – Un intreccio di storie al femminile» esplora il legame tra l'industria serica e il lavoro svolto dalle giovani ragazze all'interno di questo settore.\n\nAttraverso testimonianze dirette e immagini d'archivio, il film svela il ruolo cruciale e spesso misconosciuto delle operaie seriche nella produzione di uno dei tessuti più pregiati al mondo.\n\nHo curato la regia e il montaggio.",
+        "en": "A documentary directed by me and produced by the Comune di Maniago, currently in production. “Donne di seta – Un intreccio di storie al femminile” explores the connection between the silk industry and the work carried out by young women within this sector.\n\nThrough firsthand accounts and archival footage, the film reveals the crucial and often overlooked role of silk workers in the production of one of the world's finest fabrics.\n\nI handled the direction and editing."
       },
       "galleria": [
         {
@@ -214,12 +498,58 @@
         {
           "src": "CONTENUTI_SITO/DonneSetaInterviste_1_49_1.webp",
           "alt": "Intervista documentario Donne di Seta — testimone anziana nel laboratorio di tessitura"
+        },
+        {
+          "src": "CONTENUTI_SITO/DonneSeta_backstage_1.webp",
+          "alt": "Backstage: la troupe di Donne di seta posa insieme alle attrici davanti al Museo del Baco da Seta di Maniago, con il ciak del film al centro"
+        },
+        {
+          "src": "CONTENUTI_SITO/DonneSeta_backstage_2.webp",
+          "alt": "Backstage: quattro attrici in costume d'epoca siedono sul selciato davanti alla filanda, tra chiacchiere e risate"
+        },
+        {
+          "src": "CONTENUTI_SITO/DonneSeta_backstage_3.webp",
+          "alt": "Backstage: il regista, di spalle con il cappellino, dà indicazioni a un'attrice sotto un oleandro in fiore"
+        },
+        {
+          "src": "CONTENUTI_SITO/DonneSeta_backstage_4.webp",
+          "alt": "Backstage: un operatore sorridente inquadra con la cinepresa montata su supporto a spalla, con un oleandro fiorito e il cielo azzurro alle spalle"
+        },
+        {
+          "src": "CONTENUTI_SITO/DonneSeta_backstage_5.webp",
+          "alt": "Backstage: un membro della troupe in piedi accanto al monitor di regia, con il braccio di una gru sulla sinistra"
+        },
+        {
+          "src": "CONTENUTI_SITO/DonneSeta_backstage_6.webp",
+          "alt": "Backstage: in camerino due donne truccano e preparano le mani di un'attrice, con la tavolozza di colori sul tavolo"
+        },
+        {
+          "src": "CONTENUTI_SITO/DonneSeta_backstage_7.webp",
+          "alt": "Backstage: due operatori montano e regolano la cinepresa con ottica zoom su un treppiede, nella sala di posa"
         }
       ],
-      "youtube": "https://www.youtube.com/watch?v=UxYCdC0NLc8"
+      "youtube": "https://www.youtube.com/watch?v=GMThIHK4CN4",
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ]
     },
     {
       "titolo": "P.P.P.",
+      "slug": "ppp",
+      "nome": {
+        "it": "P.P.P.",
+        "en": "P.P.P."
+      },
       "anno": "2021",
       "ordine": 12,
       "cliente": "Antonio Pauletta",
@@ -231,8 +561,8 @@
         "fiction"
       ],
       "descrizione": {
-        "it": "Un progetto realizzato per Antonio Pauletta, pensato per candidarsi a una residenza artistica in Portogallo.",
-        "en": "A project created for Antonio Pauletta to help him apply for an artist residency in Portugal."
+        "it": "Un video realizzato per Antonio Pauletta, per promuoverlo come attore e sostenere la sua candidatura a una residenza artistica in Portogallo.\n\nHo curato la regia e il montaggio.",
+        "en": "A video created for Antonio Pauletta, to promote him as an actor and support his application for an artist residency in Portugal.\n\nI handled the direction and editing."
       },
       "galleria": [
         {
@@ -255,12 +585,29 @@
           "src": "CONTENUTI_SITO/Pasolini_1_6_2.webp",
           "alt": "Still fiction P.P.P. — specchio in stanza abbandonata"
         }
+      ],
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
       ]
     },
     {
       "titolo": "LaFormaDelleEmozioni_OBL",
+      "slug": "armando-milani-la-forma-delle-emozioni",
+      "nome": {
+        "it": "La Forma delle Emozioni",
+        "en": "La Forma delle Emozioni"
+      },
       "anno": "2023",
-"miniatura": "https://vz-90ccff20-99b.b-cdn.net/d252d06e-1c6f-430e-a4f1-a4dce8d59cea/thumbnail_7ee5c8a5.jpg",
       "ordine": 7,
       "cliente": "Associazione Obliquo",
       "tipo": {
@@ -271,15 +618,56 @@
         "documentario"
       ],
       "descrizione": {
-        "it": "Un documentario diretto da me e prodotto dall'Associazione Obliquo, che esplora il rapporto tra forma visiva ed emozione.",
+        "it": "Un documentario diretto da me e prodotto dall'Associazione Obliquo. Il documentario offre uno sguardo intimo sulla vita e sulla carriera straordinarie del celebre designer italiano Armando Milani. Attraverso interviste, materiali d'archivio e riflessioni personali, il film ne esplora le radici e l'evoluzione della creatività, dalla giovinezza all'affermazione come figura di spicco del graphic design.",
         "en": "A documentary directed by me and produced by Associazione Obliquo. The documentary offers an intimate look into the extraordinary life and career of the renowned Italian designer Armando Milani. Through interviews, archival footage, and personal reflections, the film explores the roots and evolution of his creativity, from his youth to his rise as a leading figure in the world of graphic design."
       },
-      "galleria": [],
-      "youtube": "https://www.youtube.com/watch?v=ftisFfY8br0"
+      "galleria": [
+        {
+          "src": "CONTENUTI_SITO/Armando_1_11_1.webp",
+          "alt": "Armando Milani seduto a braccia conserte nella sua casa-studio, circondato da manifesti e poster di grafica sociale"
+        },
+        {
+          "src": "CONTENUTI_SITO/Armando_1_13_1.webp",
+          "alt": "Armando Milani solleva una croce in metallo lucido che riflette l'ambiente intorno"
+        },
+        {
+          "src": "CONTENUTI_SITO/Armando_2_17_1.webp",
+          "alt": "Primo piano di profilo di Armando Milani, con un manifesto azzurro sfocato sullo sfondo"
+        },
+        {
+          "src": "CONTENUTI_SITO/Armando_2_102_1.webp",
+          "alt": "Armando Milani sfoglia in un cassetto un volantino con il suo nome, tra stampe e fotografie d'archivio"
+        },
+        {
+          "src": "CONTENUTI_SITO/Armando_5_4_1.webp",
+          "alt": "Dettaglio in bianco e nero di una serie di marchi Lancia in diverse dimensioni"
+        }
+      ],
+      "youtube": "https://www.youtube.com/watch?v=ftisFfY8br0",
+      "clienteUrl": "https://obliquo.org/it",
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ],
+      "miniatura": "https://vz-90ccff20-99b.b-cdn.net/d252d06e-1c6f-430e-a4f1-a4dce8d59cea/thumbnail_7ee5c8a5.jpg"
     },
     {
-      "titolo": "Dentag_IDEM2018",
-      "anno": "2018",
+      "titolo": "Dentag_IDEM2022",
+      "slug": "dentag",
+      "nome": {
+        "it": "Dentag alla fiera IDEM 2022",
+        "en": "Dentag at IDEM 2022"
+      },
+      "anno": "2022",
       "ordine": 11,
       "cliente": "Dentag Maniago",
       "tipo": {
@@ -291,13 +679,58 @@
         "b2b"
       ],
       "descrizione": {
-        "it": "Progetto realizzato per Dentag Maniago, da utilizzare durante la fiera IDEM 2018.",
-        "en": "Project created for Dentag Maniago to be used during the IDEM 2018 trade show."
+        "it": "Un video B2B realizzato per Dentag Maniago, da utilizzare durante la fiera internazionale IDEM di Singapore.\n\nHo curato la regia e il montaggio.",
+        "en": "A B2B video created for Dentag Maniago, to be used at the IDEM international trade show in Singapore.\n\nI handled the direction and editing."
       },
-      "galleria": []
+      "galleria": [
+        {
+          "src": "CONTENUTI_SITO/Dentag_Still_112623.webp",
+          "alt": "Punta curva di uno strumento odontoiatrico in titanio viola su fondo chiaro"
+        },
+        {
+          "src": "CONTENUTI_SITO/Dentag_Frames_2.webp",
+          "alt": "Dettaglio macro delle ganasce di una pinza ortodontica in acciaio, con un foro filettato sulla punta"
+        },
+        {
+          "src": "CONTENUTI_SITO/Dentag_Frames_1.webp",
+          "alt": "Pinza ortodontica Dentag in acciaio satinato, ripresa dall'alto su fondo grigio sfumato"
+        },
+        {
+          "src": "CONTENUTI_SITO/Dentag_Still_112602.webp",
+          "alt": "Sonda parodontale nera con tacche di misurazione argentate, su fondo chiaro"
+        },
+        {
+          "src": "CONTENUTI_SITO/Dentag_Still_112611.webp",
+          "alt": "Cinque strumenti Dentag Evo con manico nero in fila su una superficie lucida scura"
+        },
+        {
+          "src": "CONTENUTI_SITO/Dentag_Still_112620.webp",
+          "alt": "Punta piegata di uno strumento in acciaio che brilla su sfondo nero"
+        }
+      ],
+      "clienteUrl": "https://www.dentag.com/index.html",
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ],
+      "youtube": "https://www.youtube.com/watch?v=WFfMVoqB0UY"
     },
     {
       "titolo": "Falmec_SICAM2026",
+      "slug": "falmec-sicam-2026",
+      "nome": {
+        "it": "Falmec alla fiera SICAM 2026",
+        "en": "Falmec at SICAM 2026"
+      },
       "anno": "2026",
       "ordine": 2,
       "cliente": "Falmec",
@@ -311,12 +744,40 @@
       ],
       "descrizione": {
         "it": "Un video realizzato per raccontare la partecipazione di Falmec alla fiera SICAM Pordenone 2026. Il progetto mette in luce prodotti, atmosfera e presenza dell'azienda all'evento con un taglio dinamico e professionale.",
-        "en": "A video created to showcase Falmec's participation in the SICAM Pordenone 2025 trade show.We captured their first appearance at SICAM 2025 through a video that goes beyond simply depicting a space: it captures a vision of the contemporary kitchen."
+        "en": "A video created to showcase Falmec's participation in the SICAM Pordenone 2026 trade show. The project highlights the company's products, atmosphere and presence at the event with a dynamic and professional approach."
       },
-      "galleria": []
+      "galleria": [],
+      "clienteUrl": "https://www.falmec.com/it-it/",
+      "ruolo": {
+        "it": "Riprese e montaggio",
+        "en": "Filming and editing"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        },
+        {
+          "ruolo": {
+            "it": "Agenzia",
+            "en": "Agency"
+          },
+          "nome": "ruga.perissinotto",
+          "link": "https://www.rugaperissinotto.it/"
+        }
+      ],
+      "youtube": "https://www.youtube.com/watch?v=wqYJZgQKHbI"
     },
     {
       "titolo": "Dolomia_OpenDay2026",
+      "slug": "dolomia-open-day-2026",
+      "nome": {
+        "it": "Acqua Dolomia Open Day 2026",
+        "en": "Acqua Dolomia Open Day 2026"
+      },
       "anno": "2026",
       "ordine": 4,
       "cliente": "Acqua Dolomia",
@@ -329,10 +790,25 @@
         "b2c"
       ],
       "descrizione": {
-        "it": "Il racconto video dell'Open Day Dolomia: persone, nuovi impianti e visione futura in una giornata di festa e condivisione.",
-        "en": "The video story of the Dolomia Open Day: people, new facilities and a vision for the future in a day of celebration and sharing."
+        "it": "Il racconto video dell'Open Day Dolomia: persone, nuovi impianti e visione futura in una giornata di festa e condivisione. Ho curato le riprese e il montaggio del video.",
+        "en": "The video story of the Dolomia Open Day: people, new facilities and a vision for the future in a day of celebration and sharing. I handled the filming and editing of the video."
       },
-      "galleria": []
+      "galleria": [],
+      "clienteUrl": "https://www.acquadolomia.it/",
+      "ruolo": {
+        "it": "Regista / Editor",
+        "en": "Director / Editor"
+      },
+      "crediti": [
+        {
+          "ruolo": {
+            "it": "Produzione",
+            "en": "Production"
+          },
+          "nome": "Valentino Castiglione"
+        }
+      ],
+      "youtube": "https://www.youtube.com/watch?v=qErzw9Wo6CE"
     }
   ],
   "profilo": {
@@ -448,8 +924,8 @@
       "en": "Watch on YouTube"
     },
     "about": {
-      "it": "Chi sono",
-      "en": "About"
+      "it": "About me",
+      "en": "About me"
     },
     "email": {
       "it": "Email",
@@ -506,6 +982,41 @@
     "filter_empty": {
       "it": "Nessun progetto corrisponde ai filtri scelti.",
       "en": "No project matches the selected filters."
+    },
+    "back_projects": {
+      "it": "← Tutti i progetti",
+      "en": "← All projects"
+    }
+  },
+  "about": {
+    "foto": "CONTENUTI_SITO/ritratto.webp",
+    "fotoAlt": {
+      "it": "Ritratto di Valentino Castiglione",
+      "en": "Portrait of Valentino Castiglione"
+    },
+    "testo": {
+      "it": "Appassionato per il grande schermo fin da fanciullo, con il tempo ho scoperto l'emozione della regia. Creatività, dinamicità e intuito sono doni per trasformare idee in forme visive.\n\nLa mia opera consiste in regia e montaggio video. Condivido gli spazi di lavoro con un fidato team di professionisti dell'audiovisivo e della comunicazione.\n\nMi sono laureato in Scienze e Tecnologie Multimediali e dal 2019 lavoro come filmmaker freelance. Dal 2021 faccio il drone cinematographer e il gaffer con Cromo, e nel 2023 ho lavorato come Third AD sulla serie TV \"Prima di noi\", prodotta da Wildside.",
+      "en": "Passionate about the big screen since I was a child, over time I discovered the thrill of directing. Creativity, dynamism and intuition are gifts for turning ideas into visual forms.\n\nMy work is directing and video editing. I share my workspace with a trusted team of audiovisual and communication professionals.\n\nI graduated in Multimedia Science and Technology and have worked as a freelance filmmaker since 2019. Since 2021 I've been a drone cinematographer and gaffer with Cromo, and in 2023 I worked as Third AD on the TV series \"Prima di noi\", produced by Wildside."
+    },
+    "contattiIntro": {
+      "it": "Raccontami il tuo progetto. Ti rispondo entro 48 ore.",
+      "en": "Tell me about your project. I'll get back to you within 48 hours."
+    },
+    "whatsapp": "393467119244",
+    "telefono": "+39 346 7119244",
+    "claim": {
+      "it": "Visual Thinking since 1994",
+      "en": "Visual Thinking since 1994"
+    },
+    "sezione2": {
+      "titolo": {
+        "it": "Trasforma la tua visione in realtà.",
+        "en": "Turn your vision into reality."
+      },
+      "testo": {
+        "it": "Sono il partner perfetto per dare vita alla tua visione attraverso video che catturano e ispirano.\n\nSono specializzato nella produzione video in Friuli Venezia Giulia e in tutta Italia. Ogni progetto è un'opportunità per innovare e creare qualcosa di unico.",
+        "en": "I'm the perfect partner to bring your vision to life through videos that capture and inspire.\n\nI specialise in video production in Friuli Venezia Giulia and throughout Italy. Every project is an opportunity to innovate and create something unique."
+      }
     }
   }
 }

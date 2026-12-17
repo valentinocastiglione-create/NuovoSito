@@ -57,6 +57,38 @@ function metaDescription(text, max = 158) {
   return cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
 const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ''; };
+// crediti: voci come "Musica: Mario Rossi" oppure { "ruolo": {"it":"Musica","en":"Music"}, "nome": "Mario Rossi" }
+function creditsHtml(list) {
+  return list.map(c => {
+    if (c && typeof c === 'object') {
+      const r = c.ruolo, n = String(c.nome ?? '').trim();
+      if (!n) return '';
+      const rIt = L(r, 'it'), rEn = L(r, 'en') || rIt;
+      const name = /^https?:\/\//.test(String(c.link || '')) ? `<a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>` : esc(n);
+      return rIt ? `<div><span data-it="${esc(rIt)}" data-en="${esc(rEn)}">${esc(rIt)}</span>: <b>${name}</b></div>` : `<div><b>${name}</b></div>`;
+    }
+    const t = String(c ?? '').trim();
+    if (!t) return '';
+    const k = t.indexOf(':');
+    return k > 0 ? `<div>${esc(t.slice(0, k).trim())}: <b>${esc(t.slice(k + 1).trim())}</b></div>` : `<div><b>${esc(t)}</b></div>`;
+  }).join('');
+}
+const vimeoParse = u => {
+  const s = String(u || '');
+  const id = (s.match(/[?&]video=(\d+)/) || s.match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1] || '';
+  const h = (s.match(/[?&]h=([a-f0-9]+)/i) || s.match(/vimeo\.com\/\d+\/([a-f0-9]{8,})/i) || [])[1] || '';
+  return id ? { id, h } : null;
+};
+const listOf = v => Array.isArray(v) ? v : (v ? [v] : []);
+const norm = x => (x && typeof x === 'object') ? { url: x.url || '', titolo: x.titolo, miniatura: x.miniatura || '' } : { url: String(x || ''), titolo: null, miniatura: '' };
+// player incorporati: prima i link YouTube, poi quelli Vimeo. Ogni voce ha l'indirizzo di incorporamento (embed) e il link originale
+function ytItems(youtube, vimeo) {
+  const yt = listOf(youtube).map(norm).map(x => ({ ...x, id: ytId(x.url) })).filter(x => x.id)
+    .map(x => ({ ...x, kind: 'youtube', embed: 'https://www.youtube-nocookie.com/embed/' + x.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1' }));
+  const vi = listOf(vimeo).map(norm).map(x => ({ ...x, v: vimeoParse(x.url) })).filter(x => x.v)
+    .map(x => ({ ...x, id: x.v.id, kind: 'vimeo', embed: 'https://player.vimeo.com/video/' + x.v.id + '?autoplay=1&dnt=1' + (x.v.h ? '&h=' + x.v.h : '') }));
+  return yt.concat(vi);
+}
 const assetUrl = p => /^(https?:)?\/\//.test(p) || p.startsWith('/') ? p : '/' + p;
 
 // ───────────────────────── dati ─────────────────────────
@@ -89,7 +121,9 @@ const projects = (data.progetti || []).map((p, i) => {
     desc: p.descrizione || { it: '', en: '' },
     tags, ordine: (p.ordine !== undefined && p.ordine !== null && p.ordine !== '' && !isNaN(Number(p.ordine))) ? Number(p.ordine) : null,
     galleria: Array.isArray(p.galleria) ? p.galleria : [],
-    youtube: p.youtube || '', miniatura: p.miniatura || '',
+    youtube: p.youtube || '', vimeo: p.vimeo || '', personale: !!p.personale, clienteUrl: p.clienteUrl || '', miniatura: p.miniatura || '',
+    ruolo: p.ruolo || '',
+    crediti: Array.isArray(p.crediti) ? p.crediti : [],
     videos: videosByTitle.get(String(p.titolo).trim()) || []
   };
 });
@@ -115,8 +149,14 @@ function page(p, idx) {
   const otherTags = p.tags.filter(t => !TYPE_TAGS.includes(t));
   const typesIt = typeTags.map(t => tagLabel(t, 'it')).join(' / ');
   const typesEn = typeTags.map(t => tagLabel(t, 'en')).join(' / ');
-  const titleIt = `${L(p.nome, 'it')}${typesIt ? ' — ' + typesIt : ''} | Valentino Castiglione`;
-  const titleEn = `${L(p.nome, 'en')}${typesEn ? ' — ' + typesEn : ''} | Valentino Castiglione`;
+  const mkTitle = (lang, types) => {
+    const tail = lang === 'it' ? 'Valentino Castiglione, videomaker Pordenone' : 'Valentino Castiglione, videomaker Pordenone, Italy';
+    const forWord = lang === 'it' ? 'per' : 'for';
+    const long = `${L(p.nome, lang)}${types ? ' — ' + types : ''}${(p.cliente && !p.personale) ? ' ' + forWord + ' ' + p.cliente : ''} | ${tail}`;
+    return long.length <= 78 ? long : `${L(p.nome, lang)}${types ? ' — ' + types : ''} | ${tail}`;
+  };
+  const titleIt = mkTitle('it', typesIt);
+  const titleEn = mkTitle('en', typesEn);
   const descIt = metaDescription(L(p.desc, 'it'));
   const descEn = metaDescription(L(p.desc, 'en'));
   const poster = p.miniatura ? assetUrl(p.miniatura) : '';
@@ -126,22 +166,38 @@ function page(p, idx) {
   const bi = (it, en, tag = 'span', attrs = '') => `<${tag}${attrs} data-it="${esc(it)}" data-en="${esc(en)}">${esc(it)}</${tag}>`;
   const bih = (itHtml, enHtml, tag = 'div', attrs = '') => `<${tag}${attrs} data-html-it="${esc(itHtml)}" data-html-en="${esc(enHtml)}">${itHtml}</${tag}>`;
 
-  const videosHtml = p.videos.slice(1).map((u, k) => `
+  const yts = ytItems(p.youtube, p.vimeo);
+  const YT = yts[0] ? yts[0].id : '';
+  const hero0 = yts[0] || null;
+  const ytExtra = yts.slice(1);
+  const ytExtraHtml = ytExtra.map((y, k) => {
+    const lbIt = y.titolo ? L(y.titolo, 'it') : 'Video ' + (k + 2), lbEn = y.titolo ? (L(y.titolo, 'en') || lbIt) : 'Video ' + (k + 2);
+    return `
+        <div class="vbox ytbox" data-embed="${esc(y.embed)}" data-title="${esc(L(p.nome, 'it'))} — ${esc(lbIt)}" style="${(() => { const cv = y.miniatura || (p.videos[k + 1] ? base(p.videos[k + 1]) + '/thumbnail.jpg' : '') || posterOf(p.videos[0]); return cv ? `--poster:url('${esc(PV ? ph(lbIt, p.i + k) : assetUrl(cv))}')` : ''; })()}">
+          <button type="button" class="vplay" aria-label="Riproduci / Play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          <span class="vlabel" data-it="${esc(lbIt)}" data-en="${esc(lbEn)}">${esc(lbIt)}</span>
+        </div>`;
+  }).join('');
+  const videosHtml = ytExtraHtml || p.videos.slice(1).map((u, k) => `
         <div class="vbox" data-src="${esc(u)}" data-poster="${esc(posterOf(u))}" style="--poster:url('${esc(posterOf(u))}')">
           <video playsinline preload="none" aria-label="${esc(L(p.nome, 'it'))} — video ${k + 2}"></video>
           <button type="button" class="vplay" aria-label="Riproduci / Play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
         </div>`).join('');
 
-  const galleryHtml = p.galleria.filter(g => g && g.src).map(g =>
-    `<figure><img src="${esc(PV ? ph('Foto ' + (g.alt || '').slice(0, 18), p.i + 3 + Math.floor(Math.random() * 0)) : assetUrl(g.src))}" alt="${esc(g.alt || L(p.nome, 'it'))}" loading="lazy" decoding="async"></figure>`).join('');
+  // foto del backstage: voce con "backstage": true oppure con "backstage" nel nome del file → sezione a parte
+  const isBs = g => g && (g.backstage === true || /backstage/i.test(String(g.src || '')));
+  const galItems = p.galleria.filter(g => g && g.src);
+  const galMain = galItems.filter(g => !isBs(g)), galBs = galItems.filter(isBs);
+  const figs = (list, off) => list.map((g, k) =>
+    `<figure><img src="${esc(PV ? ph('Foto ' + (off + k + 1), p.i + 3 + off + k) : assetUrl(g.src))}" alt="${esc(g.alt || (L(p.nome, 'it') + ' — foto ' + (off + k + 1)))}"${g.focus ? ` style="object-position:${esc(g.focus)}"` : ''} loading="lazy" decoding="async"></figure>`).join('');
+  const galleryHtml = figs(galMain, 0);
+  const backstageHtml = figs(galBs, galMain.length);
+  const vertCls = list => (list.length && list.every(g => g.verticale)) ? ' vert' : '';
 
-  const chips = p.tags.map(t => `<span class="tag">${bi(tagLabel(t, 'it'), tagLabel(t, 'en'))}</span>`).join('');
-  const dl = [
-    p.cliente ? `<div><dt>${bi('Cliente', 'Client', 'span')}</dt><dd>${esc(p.cliente)}</dd></div>` : '',
-    p.anno ? `<div><dt>${bi('Anno', 'Year', 'span')}</dt><dd>${esc(p.anno)}</dd></div>` : '',
-    p.tags.length ? `<div><dt>${bi('Categoria', 'Category', 'span')}</dt><dd>${p.tags.map(t => bi(tagLabel(t, 'it'), tagLabel(t, 'en'))).join(', ')}</dd></div>` : ''
-  ].join('');
-
+  const chips = p.tags.map(t => `<a class="tag" href="${HREF('/#griglia=' + encodeURIComponent(t))}">${bi(tagLabel(t, 'it'), tagLabel(t, 'en'))}</a>`).join('');
+  const ruoloIt = L(p.ruolo, 'it'), ruoloEn = L(p.ruolo, 'en') || ruoloIt;
+  const credHtml = creditsHtml(p.crediti);
+  const quoteType = typeTags[0] || 'altro';
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -150,8 +206,8 @@ function page(p, idx) {
         description: descIt, dateCreated: p.anno || undefined,
         genre: typeTags.map(t => tagLabel(t, 'it')),
         creator: { '@type': 'Person', name: 'Valentino Castiglione', url: SITE + '/' },
-        ...(p.cliente ? { sponsor: { '@type': 'Organization', name: p.cliente } } : {}),
-        ...(p.youtube ? { sameAs: [p.youtube] } : {})
+        ...((p.cliente && !p.personale) ? { sponsor: { '@type': 'Organization', name: p.cliente } } : {}),
+        ...(yts.length ? { sameAs: yts.map(y => y.url) } : {})
       },
       {
         '@type': 'BreadcrumbList',
@@ -164,7 +220,6 @@ function page(p, idx) {
   };
 
   const first = p.videos[0] || '';
-  const YT = ytId(p.youtube);
   const others = [];
   for (let k = 1; k < projects.length && others.length < 6; k++) others.push(projects[(idx + k) % projects.length]);
   const cardsHtml = others.map(o => {
@@ -197,7 +252,7 @@ ${MARK}
 <meta property="og:title" content="${esc(titleIt)}">
 <meta property="og:description" content="${esc(descIt)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${poster ? esc(SITE + assetUrl(poster)) : SITE + '/CONTENUTI_SITO/og-image.png'}">
+<meta property="og:image" content="${(poster && !/^https?:/.test(poster)) ? esc(SITE + assetUrl(poster)) : SITE + '/CONTENUTI_SITO/og-image.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,15 +277,21 @@ ${JSON.stringify(ld, null, 2)}
   #lang-btn .lang-on { opacity:1; } #lang-btn .lang-off { opacity:.35; } #lang-btn .lang-sep { opacity:.3; }
 
   /* ── ZONA SCURA: titolo a sinistra, video a destra ── */
-  .top { max-width:1400px; margin:0 auto; padding:92px 40px 0; display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,2.4fr); grid-template-areas:"info video" ". desc"; column-gap:56px; row-gap:36px; }
+  .top { max-width:1400px; margin:0 auto; padding:92px 40px 0; display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,2.4fr); grid-template-areas:"info video" "credits desc"; column-gap:56px; row-gap:36px; }
   .info { grid-area:info; padding-top:6px; }
   .video-col { grid-area:video; }
+  .credits-block { grid-area:credits; padding-bottom:72px; }
+  .credits-block .credits { margin-bottom:0; }
   .desc-dark { grid-area:desc; padding-bottom:72px; }
   .head-label { display:block; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--fg); opacity:.7; margin-bottom:14px; }
   .info h1 { font-size:clamp(26px,2.9vw,42px); font-weight:600; line-height:1.08; letter-spacing:-.025em; margin-bottom:22px; }
   .credits { font-size:14px; line-height:1.7; color:var(--fg-muted); margin-bottom:22px; }
   .credits b { color:var(--fg); font-weight:500; }
+  .credits a { color:var(--fg); text-decoration:underline; text-decoration-color:rgba(255,255,255,.3); text-underline-offset:3px; }
+  .credits a:hover { text-decoration-color:var(--fg); }
   .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  a.tag { text-decoration:none; transition:color .2s, border-color .2s; }
+  a.tag:hover { color:var(--fg); border-color:rgba(255,255,255,.4); }
   .tag { display:inline-flex; align-items:center; height:28px; padding:0 13px; border:1px solid var(--chip-border); border-radius:100px; font-size:11px; font-weight:500; letter-spacing:.04em; color:var(--fg-muted); }
 
   .hero-frame { position:relative; width:100%; aspect-ratio:16/9; border-radius:6px; overflow:hidden; background:#0b0b0b center/cover no-repeat; }
@@ -243,6 +304,9 @@ ${JSON.stringify(ld, null, 2)}
   .sound-btn:hover { opacity:.75; }
   .hero-frame.sound .sound-btn { display:none; }
 
+  .alt-watch { margin-top:10px; font-size:11px; letter-spacing:.04em; color:rgba(242,242,242,.5); }
+  .alt-watch a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .alt-watch a:hover { color:var(--fg); }
   .hero-frame.yt { cursor:pointer; }
   .hero-frame.yt iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .yt-play { position:absolute; inset:0; margin:auto; width:76px; height:76px; border-radius:50%; border:1px solid rgba(255,255,255,.45); background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s; }
@@ -260,12 +324,18 @@ ${JSON.stringify(ld, null, 2)}
   .vbox { position:relative; aspect-ratio:16/9; border-radius:4px; overflow:hidden; background:#101010 var(--poster) center/cover no-repeat; }
   .vbox video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:transparent; }
   .vbox.playing { background-image:none; background-color:#000; }
+  .vbox.ytbox { background-color:#0b0b0b; border:1px solid rgba(255,255,255,.1); }
+  .vbox.ytbox iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vlabel { position:absolute; left:14px; bottom:12px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(242,242,242,.7); pointer-events:none; }
+  .vbox.playing .vlabel { display:none; }
   .vplay { position:absolute; inset:0; margin:auto; width:64px; height:64px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.55); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s; }
   .vplay:hover { transform:scale(1.06); }
   .vbox.playing .vplay { display:none; }
   .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  .gallery figure { margin:0; aspect-ratio:3/2; overflow:hidden; background:rgba(255,255,255,.06); border-radius:4px; cursor:zoom-in; }
+  .gallery figure { margin:0; aspect-ratio:16/9; overflow:hidden; background:rgba(255,255,255,.06); border-radius:4px; cursor:zoom-in; }
   .gallery img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .gallery.vert { grid-template-columns:repeat(4,1fr); }
+  .gallery.vert figure { aspect-ratio:9/16; }
   .gallery figure:hover img { transform:scale(1.04); }
 
   .cta-block { margin:0 0 64px; padding:40px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:20px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
@@ -302,11 +372,14 @@ ${JSON.stringify(ld, null, 2)}
   #site-footer a:hover { color:rgba(242,242,242,.6); }
 
   @media (max-width:900px) {
-    .top { grid-template-columns:1fr; grid-template-areas:"video" "info" "desc"; padding:76px 12px 0; row-gap:28px; }
-    .info, .desc-dark { padding-left:8px; padding-right:8px; }
-    .desc-dark { padding-bottom:48px; }
+    .top { grid-template-columns:1fr; grid-template-areas:"info" "video" "desc" "credits"; padding:76px 12px 0; row-gap:28px; }
+    .info, .desc-dark, .credits-block { padding-left:8px; padding-right:8px; }
+    .desc-dark { padding-bottom:0; }
+    .credits-block { padding-bottom:48px; }
     .content-wrap { padding:44px 14px 64px; }
-    .gallery { grid-template-columns:repeat(2,1fr); }
+    .gallery, .gallery.vert { grid-template-columns:repeat(2,1fr); }
+    .more-videos { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:82%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; }
+    .more-videos .vbox { scroll-snap-align:start; }
     .cta-block { padding:28px 24px; }
     #header { padding:14px 16px; }
     #lb { padding:56px 12px 24px; }
@@ -326,28 +399,35 @@ ${JSON.stringify(ld, null, 2)}
 <main>
 <div class="top">
   <section class="video-col">
-    ${YT ? `<div class="hero-frame yt" id="hero-frame" data-yt="${YT}" style="${posterOf(first) ? `background-image:url('${esc(posterOf(first))}')` : ''}">
+    ${YT ? `<div class="hero-frame yt" id="hero-frame" data-embed="${esc(hero0.embed)}" data-yt="${hero0.id}" style="${posterOf(first) ? `background-image:url('${esc(posterOf(first))}')` : ''}">
       <div class="vignette"></div>
       <button type="button" class="yt-play" id="yt-play" aria-label="Riproduci video / Play video"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></button>
-      <span class="yt-note" data-it="Cliccando su play il video viene caricato da YouTube." data-en="Clicking play loads the video from YouTube.">Cliccando su play il video viene caricato da YouTube.</span>
+      <span class="yt-note" data-it="Cliccando su play il video viene caricato da ${hero0.kind === 'vimeo' ? 'Vimeo' : 'YouTube'}." data-en="Clicking play loads the video from ${hero0.kind === 'vimeo' ? 'Vimeo' : 'YouTube'}.">Cliccando su play il video viene caricato da ${hero0.kind === 'vimeo' ? 'Vimeo' : 'YouTube'}.</span>
     ` : `<div class="hero-frame" id="hero-frame" ${first ? `data-src="${esc(first)}"` : ''} style="${posterOf(first) ? `background-image:url('${esc(posterOf(first))}')` : ''}">
       ${first ? '<video id="hero-video" muted loop playsinline preload="metadata" aria-label="' + esc(L(p.nome, 'it')) + '"></video>' : ''}
       <div class="vignette"></div>
       ${first ? `<button type="button" class="sound-btn" id="sound-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>${bi('Guarda con audio', 'Watch with sound')}</button>` : ''}
     `}
     </div>
+    ${hero0 && hero0.kind === 'vimeo' && /^https?:/.test(hero0.url) ? `<p class="alt-watch"><a href="${esc(hero0.url)}" target="_blank" rel="noopener noreferrer">${bi('Il video non si apre? Guardalo su Vimeo ↗', 'Video not loading? Watch it on Vimeo ↗')}</a></p>` : ''}
   </section>
 
   <section class="info">
     <span class="head-label">${bi(typesIt || 'Progetto', typesEn || 'Project')}${p.anno ? ' · ' + esc(p.anno) : ''}</span>
     <h1 data-it="${esc(L(p.nome, 'it'))}" data-en="${esc(L(p.nome, 'en'))}">${esc(L(p.nome, 'it'))}</h1>
     <div class="credits">
-      ${p.cliente ? `<div>${bi('Cliente', 'Client')}: <b>${esc(p.cliente)}</b></div>` : ''}
+      ${p.personale ? `<div><b>${bi('Progetto personale', 'Personal project')}</b></div>` : ''}
+      ${(p.cliente && !p.personale) ? `<div>${bi('Cliente', 'Client')}: <b>${/^https?:\/\//.test(p.clienteUrl) ? `<a href="${esc(p.clienteUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.cliente)}</a>` : esc(p.cliente)}</b></div>` : ''}
       ${p.anno ? `<div>${bi('Anno', 'Year')}: <b>${esc(p.anno)}</b></div>` : ''}
-      <div>${bi('Video', 'Video')}: <b>Valentino Castiglione</b></div>
+      ${ruoloIt ? `<div>${bi('Ruolo', 'Role')}: <b data-it="${esc(ruoloIt)}" data-en="${esc(ruoloEn)}">${esc(ruoloIt)}</b></div>` : ''}
     </div>
     <div class="tags">${chips}</div>
   </section>
+${credHtml ? `
+  <section class="credits-block">
+    <span class="head-label">${bi('Crediti', 'Credits')}</span>
+    <div class="credits">${credHtml}</div>
+  </section>` : ''}
 
   <section class="desc-dark">
     ${bih(paragraphsHtml(L(p.desc, 'it')), paragraphsHtml(L(p.desc, 'en')), 'div', ' class="desc"')}
@@ -365,7 +445,12 @@ ${videosHtml ? `
 ${galleryHtml ? `
     <div class="block">
       <p class="section-label">${bi('Galleria', 'Gallery')}</p>
-      <div class="gallery" id="gallery">${galleryHtml}</div>
+      <div class="gallery${vertCls(galMain)}" id="gallery">${galleryHtml}</div>
+    </div>` : ''}
+${backstageHtml ? `
+    <div class="block">
+      <p class="section-label">Backstage</p>
+      <div class="gallery${vertCls(galBs)}" id="gallery-bs">${backstageHtml}</div>
     </div>` : ''}
 
     <div class="cta-block">
@@ -373,7 +458,7 @@ ${galleryHtml ? `
         <h3>${bi('Hai un progetto simile?', 'Have a similar project?')}</h3>
         <p>${bi('Raccontami la tua idea e ricevi un preventivo.', 'Tell me your idea and get a quote.')}</p>
       </div>
-      <a class="cta-btn" href="${HREF('/contact')}">${bi('Richiedi un preventivo', 'Request a quote')}</a>
+      <a class="cta-btn" href="${HREF('/about?tipo=' + encodeURIComponent(quoteType) + '#contatti')}">${bi('Richiedi un preventivo', 'Request a quote')}</a>
     </div>
 
     <div class="more-head">
@@ -456,7 +541,7 @@ ${galleryHtml ? `
     var loadYT = function () {
       if (frame.querySelector('iframe')) return;
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.src = frame.getAttribute('data-embed');
       f.title = document.querySelector('h1').textContent;
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
@@ -489,8 +574,20 @@ ${galleryHtml ? `
     });
   }
 
+  // Altri video YouTube: il video viene caricato solo dopo il clic
+  document.querySelectorAll('.vbox.ytbox').forEach(function (box) {
+    box.querySelector('.vplay').addEventListener('click', function () {
+      if (box.querySelector('iframe')) return;
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-embed');
+      f.title = box.getAttribute('data-title') || '';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f); box.classList.add('playing');
+    });
+  });
   // Altri video: si caricano solo al clic
-  document.querySelectorAll('.vbox').forEach(function (box) {
+  document.querySelectorAll('.vbox:not(.ytbox)').forEach(function (box) {
     var v = box.querySelector('video');
     box.querySelector('.vplay').addEventListener('click', function () {
       whenHls(function () {
@@ -506,7 +603,7 @@ ${galleryHtml ? `
   if (tt) tt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   // Ingrandimento foto della galleria
-  var lb = document.getElementById('lb'), imgs = Array.prototype.slice.call(document.querySelectorAll('#gallery img')), cur = 0;
+  var lb = document.getElementById('lb'), imgs = Array.prototype.slice.call(document.querySelectorAll('.gallery img')), cur = 0;
   function show(i) { cur = (i + imgs.length) % imgs.length; lb.querySelector('img').src = imgs[cur].src; lb.querySelector('img').alt = imgs[cur].alt; lb.classList.add('on'); }
   function hide() { lb.classList.remove('on'); }
   imgs.forEach(function (im, i) { im.parentNode.addEventListener('click', function () { show(i); }); });

@@ -43,9 +43,9 @@
     --chip-bg-hover: rgba(0,0,0,0.95);
     --chip-border: rgba(255,255,255,0.12);
     --chip-text: #ffffff;
-    --panel-bg: #dcdcdc;
-    --panel-text: #111;
-    --drawer-bg: #dcdcdc;
+    --panel-bg: rgba(16,16,16,0.97);
+    --panel-text: #f2f2f2;
+    --drawer-bg: #101010;
     --ease: cubic-bezier(0.15, 0.85, 0.25, 0.95);
     --sans: 'Poppins', sans-serif;
   }
@@ -138,6 +138,7 @@
     background: var(--panel-bg);
     color: var(--panel-text);
     border-radius: 0 0 18px 0;
+    border: 1px solid rgba(255,255,255,0.12); border-top: 0; border-left: 0;
     transform: translateY(-8px);
     opacity: 0;
     pointer-events: none;
@@ -145,7 +146,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
   }
   #side-panel::-webkit-scrollbar { display: none; }
   #side-panel.open {
@@ -164,27 +165,27 @@
   .panel-cell.right {
     padding-left: 24px;
     padding-right: 0;
-    border-left: 1px solid rgba(0,0,0,0.1);
+    border-left: 1px solid rgba(255,255,255,0.12);
   }
   .panel-divider-full {
     grid-column: 1 / -1;
     height: 1px;
-    background: rgba(0,0,0,0.1);
+    background: rgba(255,255,255,0.12);
     margin: 4px 0;
   }
-  .panel-name { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 2px; line-height: 1.3; }
-  .panel-role { font-size: 13px; font-weight: 400; color: #111; margin-bottom: 5px; line-height: 1.4; }
-  .panel-meta { display: flex; gap: 16px; font-size: 11px; color: #111; }
-  .panel-label { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 10px; }
-  .panel-text { font-size: 13px; line-height: 1.65; color: #111; }
+  .panel-name { font-size: 13px; font-weight: 700; color: var(--panel-text); margin-bottom: 2px; line-height: 1.3; }
+  .panel-role { font-size: 13px; font-weight: 400; color: var(--panel-text); margin-bottom: 5px; line-height: 1.4; }
+  .panel-meta { display: flex; gap: 16px; font-size: 11px; color: var(--panel-text); }
+  .panel-label { font-size: 13px; font-weight: 700; color: var(--panel-text); margin-bottom: 10px; }
+  .panel-text { font-size: 13px; line-height: 1.65; color: var(--panel-text); }
   .panel-list { list-style: none; padding: 0; margin: 0; }
   .panel-list li {
-    font-size: 13px; color: #111;
+    font-size: 13px; color: var(--panel-text);
     line-height: 1.5; padding: 3px 0; border: none;
     font-family: 'Poppins', sans-serif;
   }
   .panel-list--links a {
-    color: #111; text-decoration: underline;
+    color: var(--panel-text); text-decoration: underline;
     text-underline-offset: 3px; font-size: 13px;
   }
   .panel-list--links a:hover { opacity: 0.5; }
@@ -468,8 +469,9 @@
   }
   #gdpr-modal.open { opacity: 1; pointer-events: all; }
   #gdpr-modal-box {
-    background: #f2f2f2;
-    color: #111;
+    background: #151515;
+    color: #f2f2f2;
+    border: 1px solid rgba(255,255,255,0.12);
     border-radius: 20px;
     width: min(560px, calc(100vw - 32px));
     max-height: 80vh;
@@ -480,21 +482,21 @@
   }
   #gdpr-modal-box h2 {
     font-size: 18px; font-weight: 700;
-    margin-bottom: 16px; color: #111;
+    margin-bottom: 16px; color: #f2f2f2;
   }
   #gdpr-modal-box h3 {
     font-size: 13px; font-weight: 700;
-    margin: 20px 0 6px; color: #111;
+    margin: 20px 0 6px; color: #f2f2f2;
   }
   #gdpr-modal-box p, #gdpr-modal-box li {
     font-size: 12px; line-height: 1.7;
-    color: rgba(17,17,17,0.8);
+    color: rgba(242,242,242,0.8);
   }
   #gdpr-modal-box ul { padding-left: 16px; margin-bottom: 8px; }
   #gdpr-modal-box li { list-style: disc; }
   .gdpr-close {
     display: block; margin-top: 28px;
-    background: #111; color: #f2f2f2;
+    background: #f2f2f2; color: #101010;
     border: none; border-radius: 100px;
     padding: 10px 24px;
     font-family: 'Poppins', sans-serif;
@@ -503,12 +505,12 @@
   }
   .gdpr-close:hover { opacity: 0.7; }
   .gdpr-lang[hidden] { display: none; }
-  #gdpr-modal-box a { color: #111; text-underline-offset: 2px; }
+  #gdpr-modal-box a { color: #f2f2f2; text-underline-offset: 2px; }
   .gdpr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
   .gdpr-actions .gdpr-close { margin: 0; }
   .gdpr-prefs {
-    background: transparent; color: #111;
-    border: 1px solid rgba(0,0,0,0.3); border-radius: 100px;
+    background: transparent; color: #f2f2f2;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 100px;
     padding: 10px 24px;
     font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500;
     cursor: pointer; transition: opacity 0.2s;
@@ -557,6 +559,16 @@
     position: fixed; top: 20px; right: 20px; z-index: 200;
     display: flex; align-items: center; gap: 8px;
   }
+  /* link di testo verso le altre pagine: solo su schermi larghi (sotto, stanno nel pannello del nome) */
+  #home-links { display: none; align-items: center; gap: 22px; margin-right: 14px; }
+  #home-links a { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #f2f2f2; text-decoration: none; opacity: 0.8; transition: opacity 0.2s; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+  #home-links a:hover { opacity: 1; }
+  #home-links a[hidden], .panel-nav li[hidden] { display: none; }
+  @media (min-width: 1240px) { #home-links { display: flex; } }
+  .panel-nav { display: none; }
+  .panel-nav a { text-transform: none; }
+  @media (max-width: 1239px) { .panel-nav { display: block; } }
+  body.grid-mode #home-links a { opacity: 0.8; }
   #top-controls #sound-btn {
     height: 38px; padding: 0 16px;
     font-size: 11px; letter-spacing: 0.05em;
@@ -626,6 +638,7 @@
     margin: 0 auto;
   }
   .grid-card {
+    display: block; text-decoration: none;
     position: relative;
     aspect-ratio: 16 / 9;
     padding: 0; border: none;
@@ -671,11 +684,11 @@
   #filter-btn[hidden], #filter-badge[hidden], .grid-empty[hidden] { display: none; }
   #filter-btn:hover { opacity: 0.75; }
   #filter-btn svg { display: block; }
-  #filter-btn[aria-expanded="true"] { background: #dcdcdc; color: #000; }
+  #filter-btn[aria-expanded="true"] { background: #f2f2f2; color: #000; }
   #filter-badge {
     position: absolute; top: -4px; right: -4px;
     min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box;
-    border-radius: 8px; background: #dcdcdc; color: #000;
+    border-radius: 8px; background: #f2f2f2; color: #000;
     font: 600 9px/16px 'Poppins', sans-serif; text-align: center;
   }
   #filter-btn[aria-expanded="true"] #filter-badge { background: #000; color: #fff; }
@@ -693,7 +706,7 @@
   .fp-group { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
   .fp-group legend { padding: 0; margin-bottom: 4px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,242,242,0.5); }
   .fp-opt { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 12.5px; letter-spacing: 0.03em; cursor: pointer; }
-  .fp-opt input { accent-color: #dcdcdc; width: 15px; height: 15px; margin: 0; cursor: pointer; flex: none; }
+  .fp-opt input { accent-color: #f2f2f2; width: 15px; height: 15px; margin: 0; cursor: pointer; flex: none; }
   .fp-opt em { margin-left: auto; font-style: normal; font-size: 10px; color: rgba(242,242,242,0.4); }
   .fp-reset { display: block; margin: 0; padding: 4px 0; background: none; border: none; font: 400 11px 'Poppins', sans-serif; color: rgba(242,242,242,0.65); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .fp-reset:disabled { opacity: 0.3; text-decoration: none; cursor: default; }
@@ -849,10 +862,15 @@
 </header>
 
 <div id="slide-counter">01 / 10</div>
-<a href="contact.html" class="chip" id="book-btn" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(255,255,255,0.92);color:#000;border-color:rgba(255,255,255,0.92);font-weight:500;letter-spacing:0.08em;text-decoration:none;transition:opacity 0.3s ease;height:48px;padding:0 24px;font-size:14px;">BOOK A PROJECT</a>
+<a href="/about#contatti" class="chip" id="book-btn" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(255,255,255,0.92);color:#000;border-color:rgba(255,255,255,0.92);font-weight:500;letter-spacing:0.08em;text-decoration:none;transition:opacity 0.3s ease;height:48px;padding:0 24px;font-size:14px;">BOOK A PROJECT</a>
 
 <!-- TOP-RIGHT CONTROLS (lang + sound) -->
 <div id="top-controls">
+  <nav id="home-links" aria-label="Pagine del sito">
+    <a href="/servizi" id="nav-services" data-nav="services" hidden>Servizi</a>
+    <a href="/about" data-nav="about">About me</a>
+    <a href="/about#contatti" data-nav="contact">Contatti</a>
+  </nav>
   <button id="filter-btn" class="chip" aria-label="Filtri" title="Filtri" aria-haspopup="true" aria-expanded="false" aria-controls="filter-panel" hidden>
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4"/></svg>
     <span id="filter-badge" hidden></span>
@@ -905,13 +923,19 @@
     <div class="panel-cell">
       <h2 class="panel-label" data-key="contacts_label">Contacts</h2>
       <ul class="panel-list panel-list--links">
-        <li><a href="about.html">About</a></li>
+        <li><a href="/about">About me</a></li>
         <li><a href="#" id="email-link" onclick="revealEmail(event)">Email</a></li>
         <li><a href="https://www.linkedin.com/in/valentino-castiglione-84ab321b3" target="_blank" rel="noreferrer">LinkedIn</a></li>
         <li><a href="https://www.instagram.com/valentinocastiglione/" target="_blank" rel="noreferrer">Instagram</a></li>
       </ul>
     </div>
-    <div class="panel-cell right"></div>
+    <div class="panel-cell right panel-nav">
+      <h2 class="panel-label" id="panel-nav-label">Pages</h2>
+      <ul class="panel-list panel-list--links">
+        <li hidden><a href="/servizi" data-nav="services">Servizi</a></li>
+        <li><a href="/about#contatti" data-nav="contact">Contatti</a></li>
+      </ul>
+    </div>
   </div>
 </aside>
 
@@ -927,7 +951,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">Adria_Campaign2025</span>
-      <button class="chip icon-chip" data-open-drawer="0">+</button>
+      <a class="chip icon-chip" data-open-drawer="0" href="/portfolio/adriamobil" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -936,7 +960,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">Avalant_Victoria</span>
-      <button class="chip icon-chip" data-open-drawer="1">+</button>
+      <a class="chip icon-chip" data-open-drawer="1" href="/portfolio/avalant-victoria-musicvideo" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -945,7 +969,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">OBL_LaNotteIn30Libri</span>
-      <button class="chip icon-chip" data-open-drawer="2">+</button>
+      <a class="chip icon-chip" data-open-drawer="2" href="/portfolio/la-notte-in-30-libri" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -954,7 +978,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">CoraleManiaghese</span>
-      <button class="chip icon-chip" data-open-drawer="3">+</button>
+      <a class="chip icon-chip" data-open-drawer="3" href="/portfolio/corale-maniaghese-music-video" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -963,7 +987,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">Falmec_SICAM2025</span>
-      <button class="chip icon-chip" data-open-drawer="4">+</button>
+      <a class="chip icon-chip" data-open-drawer="4" href="/portfolio/falmec-sicam-2025" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -972,7 +996,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">Julien_Chopin</span>
-      <button class="chip icon-chip" data-open-drawer="5">+</button>
+      <a class="chip icon-chip" data-open-drawer="5" href="/portfolio/julien-chopin" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -981,7 +1005,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">Donne_di_Seta</span>
-      <button class="chip icon-chip" data-open-drawer="6">+</button>
+      <a class="chip icon-chip" data-open-drawer="6" href="/portfolio/donne-di-seta" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -990,7 +1014,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">P.P.P.</span>
-      <button class="chip icon-chip" data-open-drawer="7">+</button>
+      <a class="chip icon-chip" data-open-drawer="7" href="/portfolio/ppp" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -999,7 +1023,7 @@
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
       <span class="chip slide-title-chip">LaFormaDelleEmozioni_OBL</span>
-      <button class="chip icon-chip" data-open-drawer="8">+</button>
+      <a class="chip icon-chip" data-open-drawer="8" href="/portfolio/armando-milani-la-forma-delle-emozioni" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -1007,8 +1031,8 @@
     <div class="slide-bg"></div><video class="slide-media" autoplay loop playsinline muted preload="auto"></video>
     <div class="vignette"></div>
     <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
-      <span class="chip slide-title-chip">Dentag_IDEM2018</span>
-      <button class="chip icon-chip" data-open-drawer="9">+</button>
+      <span class="chip slide-title-chip">Dentag_IDEM2022</span>
+      <a class="chip icon-chip" data-open-drawer="9" href="/portfolio/dentag" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
     </div></div>
   </section>
 
@@ -1017,7 +1041,7 @@
 <div class="vignette"></div>
 <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
 <span class="chip slide-title-chip">Falmec_SICAM2026</span>
-<button class="chip icon-chip" data-open-drawer="10">+</button>
+<a class="chip icon-chip" data-open-drawer="10" href="/portfolio/falmec-sicam-2026" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
 </div></div>
 </section>
 
@@ -1026,7 +1050,7 @@
 <div class="vignette"></div>
 <div class="slide-ui"><div style="display:flex;gap:6px;align-items:center;">
 <span class="chip slide-title-chip">Dolomia_OpenDay2026</span>
-<button class="chip icon-chip" data-open-drawer="11">+</button>
+<a class="chip icon-chip" data-open-drawer="11" href="/portfolio/dolomia-open-day-2026" aria-label="Pagina del progetto" title="Pagina del progetto">+</a>
 </div></div>
 </section>
 
@@ -1217,7 +1241,7 @@ function renderProfile() {
   if (srvList) srvList.innerHTML = tArr(p.servizi).map(s => `<li>${s}</li>`).join('');
   const cntList = document.querySelectorAll('.panel-list--links')[0];
   if (cntList) cntList.innerHTML = `
-    <li><a href="about.html">${tui('about','About')}</a></li>
+    <li><a href="/about">${tui('about','About me')}</a></li>
     <li><a href="#" onclick="revealEmail(event)">${tui('email','Email')}</a></li>
     <li><a href="${p.contatti.linkedin}" target="_blank" rel="noreferrer">LinkedIn</a></li>
     <li><a href="${p.contatti.instagram}" target="_blank" rel="noreferrer">Instagram</a></li>
@@ -1225,6 +1249,9 @@ function renderProfile() {
 }
 
 // Applica la lingua a tutta l'interfaccia
+// Metti true quando la pagina /servizi è online: compare il link "Servizi" accanto a Chi sono e Contatti
+const SHOW_SERVICES_LINK = false;
+
 function applyLang(lang) {
   LANG = lang;
   localStorage.setItem('vc-lang', lang);
@@ -1240,6 +1267,12 @@ function applyLang(lang) {
   document.querySelectorAll('.panel-label[data-key]').forEach(el => {
     el.textContent = tui(el.dataset.key, el.textContent);
   });
+
+  // Link verso le altre pagine
+  const NAV = { it: { services: 'Servizi', about: 'About me', contact: 'Contatti', label: 'Pagine' }, en: { services: 'Services', about: 'About me', contact: 'Contact', label: 'Pages' } };
+  document.querySelectorAll('a[data-nav]').forEach(a => { a.textContent = NAV[lang === 'en' ? 'en' : 'it'][a.dataset.nav]; });
+  document.querySelectorAll('a[data-nav="services"]').forEach(a => { (a.closest('li') || a).hidden = !SHOW_SERVICES_LINK; });
+  const pnl = document.getElementById('panel-nav-label'); if (pnl) pnl.textContent = NAV[lang === 'en' ? 'en' : 'it'].label;
 
   // Book button
   const bb = document.getElementById('book-btn');
@@ -1265,6 +1298,7 @@ function applyLang(lang) {
   // Griglia + pulsante vista nella nuova lingua
   if (PROJECTS.length) buildGrid();
   updateViewToggle();
+  syncProjectLinks();
 }
 
 
@@ -1291,7 +1325,7 @@ function applyOrder(list) {
   secs.forEach(sl => {
     if (used.has(sl)) return;
     const c = sl.querySelector('.slide-title-chip');
-    items.push({ p: { title: c ? c.textContent.trim() : '', year: '', client: '', type: '', body: '', gallery: [], youtube: null, thumb: null, tags: [], order: null }, sl, i: 1000 + items.length });
+    items.push({ p: { title: c ? c.textContent.trim() : '', year: '', client: '', type: '', body: '', gallery: [], youtube: null, thumb: null, tags: [], slug: slugify(c ? c.textContent.trim() : ''), order: null }, sl, i: 1000 + items.length });
   });
   const key = x => (x.p.order == null ? Infinity : x.p.order);
   items.sort((a, b) => {
@@ -1312,6 +1346,23 @@ function applyOrder(list) {
   slides = Array.from(railEl.querySelectorAll('.slide'));
   total = slides.length;
   layoutSlides();
+  syncProjectLinks();
+}
+
+function slugify(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// Il "+" di ogni slide porta alla pagina dedicata del progetto (/portfolio/<slug>)
+function syncProjectLinks() {
+  slides.forEach((sl, k) => {
+    const a = sl.querySelector('a[data-open-drawer]');
+    const p = PROJECTS[k];
+    if (!a || !p) return;
+    if (p.slug) a.setAttribute('href', '/portfolio/' + p.slug);
+    const lbl = LANG === 'en' ? 'Project page' : 'Pagina del progetto';
+    a.setAttribute('aria-label', lbl); a.setAttribute('title', lbl);
+  });
 }
 
 function mapProject(p) {
@@ -1323,8 +1374,9 @@ function mapProject(p) {
     type: p.tipo,          // {it,en} o stringa
     body: p.descrizione,   // {it,en} o stringa
     gallery: p.galleria,
-    youtube: p.youtube || null,
+    youtube: (Array.isArray(p.youtube) ? ((p.youtube[0] && p.youtube[0].url) || p.youtube[0]) : p.youtube) || null,   // con più link YouTube vale il primo
     thumb: p.miniatura || null,
+    slug: p.slug || '',
     tags: Array.isArray(p.tag) ? p.tag.map(x => String(x).trim()).filter(Boolean) : [],
     order: ord
   };
@@ -1359,7 +1411,7 @@ async function loadProjects() {
       {"titolo":"Donne_di_Seta","anno":"2024","cliente":"Comune di Maniago","tipo":"Documentary","descrizione":"A documentary directed by me and produced by the Comune di Maniago.","galleria":[],"youtube":"https://www.youtube.com/watch?v=UxYCdC0NLc8"},
       {"titolo":"P.P.P.","anno":"2021","cliente":"Antonio Pauletta","tipo":"Fiction","descrizione":"A project created for Antonio Pauletta to help him apply for an artist residency in Portugal.","galleria":[],"youtube":null},
       {"titolo":"LaFormaDelleEmozioni_OBL","anno":"2023","cliente":"Associazione Obliquo","tipo":"Documentary","descrizione":"A documentary directed by me and produced by Associazione Obliquo.","galleria":[],"youtube":"https://www.youtube.com/watch?v=ftisFfY8br0"},
-      {"titolo":"Dentag_IDEM2018","anno":"2018","cliente":"Dentag Maniago","tipo":"Social AD","descrizione":"Project created for Dentag Maniago to be used during the IDEM 2018 trade show.","galleria":[],"youtube":null},
+      {"titolo":"Dentag_IDEM2022","anno":"2022","cliente":"Dentag Maniago","tipo":"Social AD","descrizione":"A B2B video created for Dentag Maniago, to be used at the IDEM international trade show in Singapore.","galleria":[],"youtube":null},
       {"titolo":"Falmec_SICAM2026","anno":"2026","cliente":"Falmec","tipo":"Social/B2C","descrizione":"A video created to showcase Falmec's participation in the SICAM Pordenone 2026 trade show.","galleria":[],"youtube":null},
       {"titolo":"Dolomia_OpenDay2026","anno":"2026","cliente":"Acqua Dolomia","tipo":"Social","descrizione":"The video story of the Dolomia Open Day.","galleria":[],"youtube":null}
     ];
@@ -1557,6 +1609,7 @@ function closeDrawer() {
 document.querySelectorAll('[data-open-drawer]').forEach(btn => {
   btn.addEventListener('click', e => {
     e.stopPropagation();
+    if (btn.tagName === 'A') return;   // è un link alla pagina del progetto: la navigazione la fa il browser
     const idx = +btn.dataset.openDrawer;
     if (drawerOpen && btn.textContent.trim() === '—') { closeDrawer(); }
     else { openDrawer(idx); setTimeout(() => { btn.textContent = '—'; }, 0); }
@@ -1922,8 +1975,11 @@ function buildGrid() {
   slides.forEach((slide, i) => {
     const p = PROJECTS[i];
     if (!p) return;
-    const card = document.createElement('button');
-    card.type = 'button';
+    // la scheda è un link alla pagina del progetto (si apre anche con tasto centrale / Ctrl+clic)
+    const card = document.createElement('a');
+    const slideLink = slide.querySelector('a[data-open-drawer]');
+    const href = p.slug ? '/portfolio/' + p.slug : (slideLink && slideLink.getAttribute('href')) || '';
+    if (href && href !== '#') card.href = href;
     card.className = 'grid-card' + (i === current ? ' current' : '');
     card.dataset.idx = i;
     card.setAttribute('aria-label', p.title);
@@ -1954,7 +2010,8 @@ function buildGrid() {
     info.append(title, meta);
     card.append(media, shade, info);
 
-    card.addEventListener('click', () => closeGrid(i));
+    // senza pagina dedicata resta il vecchio comportamento (torna alla slide)
+    if (!card.getAttribute('href')) card.addEventListener('click', e => { e.preventDefault(); closeGrid(i); });
     card.addEventListener('mouseenter', () => {
       document.body.classList.add('hovering-ui');
       document.body.classList.remove('hovering-nav');
@@ -2041,6 +2098,14 @@ async function init() {
   counter.textContent = pad(0) + ' / ' + pad(total - 1);
   preloadAdjacentSlide(1);
   preloadAdjacentSlide(total - 1);
+  const gridHash = location.hash.match(/^#griglia(?:=(.+))?$/);     // torna dalla pagina di un progetto (anche con un tag già scelto)
+  if (gridHash && typeof openGrid === 'function') {
+    if (gridHash[1]) {
+      let wanted = []; try { wanted = decodeURIComponent(gridHash[1]).split(',').map(x => x.trim()).filter(Boolean); } catch (e) {}
+      if (wanted.length) { wanted.forEach(x => activeTags.add(x)); buildGrid(); }
+    }
+    openGrid();
+  }
 }
 // hls.js è caricato con defer: gli script deferred sono garantiti eseguiti
 // prima di DOMContentLoaded, quindi qui window.Hls è sicuramente disponibile
@@ -2107,6 +2172,7 @@ if (document.readyState === 'loading') {
         <li><strong>Google Fonts:</strong> il font Poppins è caricato dai server di Google, che riceve il tuo indirizzo IP.</li>
         <li><strong>jsDelivr:</strong> la libreria per la riproduzione video (hls.js) è caricata da cdn.jsdelivr.net, che riceve il tuo indirizzo IP.</li>
         <li><strong>Link esterni</strong> (YouTube, Instagram, LinkedIn): i dati vengono trattati da questi servizi solo se clicchi sui link, secondo le loro informative.</li>
+        <li><strong>Video YouTube e Vimeo incorporati</strong> (nelle pagine dei progetti): il video viene caricato da YouTube (dominio youtube-nocookie.com) o da Vimeo (player.vimeo.com, con tracciamento limitato) <em>solo dopo che premi play</em>. Da quel momento il fornitore può trattare dati tecnici e usare cookie o strumenti simili secondo la propria informativa. Prima del clic non viene contattato alcun suo server.</li>
       </ul>
 
       <h3>I tuoi diritti</h3>
@@ -2154,6 +2220,7 @@ if (document.readyState === 'loading') {
         <li><strong>Google Fonts:</strong> the Poppins font is loaded from Google's servers, which receive your IP address.</li>
         <li><strong>jsDelivr:</strong> the video playback library (hls.js) is loaded from cdn.jsdelivr.net, which receives your IP address.</li>
         <li><strong>External links</strong> (YouTube, Instagram, LinkedIn): these services process data only if you click the links, according to their own policies.</li>
+        <li><strong>Embedded YouTube and Vimeo videos</strong> (on the project pages): the video is loaded from YouTube (youtube-nocookie.com domain) or Vimeo (player.vimeo.com, with limited tracking) <em>only after you press play</em>. From then on the provider may process technical data and use cookies or similar tools according to its own policy. None of their servers is contacted before you click.</li>
       </ul>
 
       <h3>Your rights</h3>
