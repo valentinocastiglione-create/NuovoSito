@@ -565,6 +565,9 @@
   #home-links a:hover { opacity: 1; }
   #home-links a[hidden], .panel-nav li[hidden] { display: none; }
   @media (min-width: 1240px) { #home-links { display: flex; } }
+  /* schermi stretti: i link stanno in una riga sotto i controlli, sempre visibili */
+  @media (max-width: 1239px) { #home-links { display: flex; position: fixed; top: 84px; left: 50%; transform: translateX(-50%); margin: 0; gap: 22px; white-space: nowrap; } }
+  @media (max-width: 768px) { #home-links { top: 100px; gap: 22px; } #home-links a { font-size: 10px; } }
   .panel-nav { display: none; }
   .panel-nav a { text-transform: none; }
   @media (max-width: 1239px) { .panel-nav { display: block; } }
@@ -716,7 +719,7 @@
   @media (max-width: 768px) {
     #view-toggle { position: fixed; top: 62px; right: 12px; width: 28px; height: 28px; }
     #view-toggle svg { width: 14px; height: 14px; }
-    #grid-view { padding: 104px 12px 24px; }
+    #grid-view { padding: 130px 12px 24px; }
     .grid-wrap { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     #filter-btn { position: fixed; top: 62px; right: 46px; width: 28px; height: 28px; }
     #filter-btn svg { width: 14px; height: 14px; }

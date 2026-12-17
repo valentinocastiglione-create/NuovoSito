@@ -1,37 +1,10 @@
-PAGINE PROGETTO - cosa caricare su GitHub (tutto sovrascrive i file attuali)
+SOLO GLI ULTIMI AGGIORNAMENTI (rispetto al pacchetto con la pagina About me e la foto)
 
-  index.html
-  contenuti.json        <- e' il TUO file (con la miniatura de La Forma) + i campi nuovi dei 12 progetti
-  sitemap.xml
-  portfolio/            (cartella con le 12 pagine)
-  CONTENUTI_SITO/       (le foto nuove: vanno DENTRO la cartella CONTENUTI_SITO che hai gia' su GitHub)
-  build-progetti.mjs    (serve solo a me per rigenerare le pagine)
-  --- NOVITA' PAGINA ABOUT ME ---
-  about.html            (la nuova pagina About me, con i Contatti in fondo)
-  contact.html          (ora rimanda a /about#contatti, mantiene il vecchio indirizzo funzionante)
-  build-about.mjs       (serve solo a me per rigenerare about.html)
-  CONTENUTI_SITO/ritratto.webp   (la tua foto: gia' inclusa)
+  index.html                              link About me / Contatti centrati su mobile, niente link Servizi
+  sitemap.xml                             /about al posto di /contact, niente /servizi
+  portfolio/corale-maniaghese-music-video.html   sezione Backstage separata
+  portfolio/donne-di-seta.html                   sezione Backstage separata
+  build-progetti.mjs                      serve solo a me (non va online, resta in .assetsignore)
 
-DEVI GIA' AVERE:
-  .assetsignore   (con .git, node_modules, build-progetti.mjs, build-about.mjs, *.bat, MANUALE-SITO.*)
-
-CLOUDFLARE, Rules > Redirect Rules:
-  la regola "portfolio-old" intercetta anche le nuove pagine. Modificala cosi' (o eliminala):
-     (http.request.uri.path in {"/portfolio" "/portfolio/" "/portfolio/make-your-move-marco-mascarin"})
-  Prova in incognito (il browser ricorda i redirect 301).
-
-CAMPI FACOLTATIVI dentro ogni progetto di contenuti.json:
-  "ruolo": { "it": "Riprese e montaggio", "en": "Filming and editing" },
-  "crediti": [ { "ruolo": {"it":"Agenzia","en":"Agency"}, "nome": "Nome", "link": "https://..." }, "Montaggio: Anna Bianchi" ],
-  "clienteUrl": "https://sito-del-cliente.it",       (il nome del cliente diventa un link)
-  "youtube": ["link principale", "secondo video", ...],   (il primo e' il player grande)
-  "vimeo": "https://vimeo.com/...."                        (usato se non c'e' YouTube)
-  "personale": true                                        (mostra "Progetto personale" al posto del cliente)
-
-ABOUT ME: testi in contenuti.json, blocco "about":
-  "testo": biografia (IT/EN, i paragrafi si separano con una riga vuota)
-  "foto": percorso della foto (la pagina la mostra in bianco e nero)
-  "whatsapp": numero senza + e senza spazi (ORA: 393467119244, da confermare)
-  "telefono", "contattiIntro"
-
-BACKSTAGE: le foto con "backstage" nel nome del file (o con "backstage": true nella galleria) escono in una sezione "Backstage" separata, sotto la Galleria.
+Copia questi file dentro la cartella del sito sovrascrivendo i vecchi (le pagine in portfolio/ vanno nella cartella portfolio).
+Se NON hai ancora caricato il pacchetto precedente (About me, foto, biografia), serve quello completo.
