@@ -408,7 +408,7 @@
           "link": "https://www.rugaperissinotto.it/"
         }
       ],
-      "youtube": "https://youtube.com/shorts/A2tlZXWkl4Y"
+      "bunny": "https://vz-90ccff20-99b.b-cdn.net/67e96ee4-0f4a-4ab2-9b06-be1dedd7c9cf/playlist.m3u8"
     },
     {
       "titolo": "Julien_Chopin",
@@ -1016,6 +1016,83 @@
       "testo": {
         "it": "Sono il partner perfetto per dare vita alla tua visione attraverso video che catturano e ispirano.\n\nSono specializzato nella produzione video in Friuli Venezia Giulia e in tutta Italia. Ogni progetto è un'opportunità per innovare e creare qualcosa di unico.",
         "en": "I'm the perfect partner to bring your vision to life through videos that capture and inspire.\n\nI specialise in video production in Friuli Venezia Giulia and throughout Italy. Every project is an opportunity to innovate and create something unique."
+      }
+    }
+  },
+  "servizi_pagina": {
+    "titolo": {
+      "it": "Servizi di produzione video in Friuli Venezia Giulia, Veneto e Nord Italia",
+      "en": "Video production services in Friuli Venezia Giulia, Veneto and Northern Italy"
+    },
+    "intro": {
+      "it": "Video corporate B2B e istituzionali, video prodotto e B2C, video evento e social ADV, video musicali, documentari, branded content e riprese aeree. Insieme a un gruppo di professionisti gestisco l'intero flusso produttivo, dall'idea alla consegna, con un taglio cinematico.",
+      "en": "Corporate B2B and institutional videos, product and B2C videos, event videos and social ADV, music videos, documentaries, branded content and aerial footage. Together with a team of professionals I manage the whole production workflow, from idea to delivery, with a cinematic approach."
+    },
+    "sezioni": [
+      {
+        "id": "aziendali",
+        "titolo": {
+          "it": "Video Corporate/B2B e Video Prodotto/B2C",
+          "en": "Corporate/B2B Videos and Product/B2C Videos"
+        },
+        "testo": {
+          "it": "Video corporate e istituzionali per le aziende, video prodotto e B2C, video evento e social ADV. [testo segnaposto, da sostituire]",
+          "en": "Corporate and institutional videos for businesses, product and B2C videos, event videos and social ADV. [placeholder text]"
+        },
+        "tag": "social-ad",
+        "tipo": "social-ad"
+      },
+      {
+        "id": "drone",
+        "titolo": {
+          "it": "Riprese aeree con drone",
+          "en": "Aerial drone footage"
+        },
+        "testo": {
+          "it": "Riprese aeree per video, spot e produzioni. [testo segnaposto, da sostituire]",
+          "en": "Aerial footage for videos, commercials and productions. [placeholder text]"
+        },
+        "progetti": [
+          "adriamobil"
+        ],
+        "tipo": "drone",
+        "immagine": "CONTENUTI_SITO/Adria_1_13_1.webp"
+      },
+      {
+        "id": "musicali",
+        "titolo": {
+          "it": "Video musicali",
+          "en": "Music videos"
+        },
+        "testo": {
+          "it": "Dalla regia alla fotografia, fino al montaggio. [testo segnaposto, da sostituire]",
+          "en": "From directing to cinematography and editing. [placeholder text]"
+        },
+        "tag": "music-video",
+        "tipo": "music-video"
+      },
+      {
+        "id": "documentari",
+        "titolo": {
+          "it": "Documentari e Documentari Branded Content",
+          "en": "Documentaries and Branded Content Documentaries"
+        },
+        "testo": {
+          "it": "Documentari e documentari branded content: storie vere, persone e luoghi del territorio. [testo segnaposto, da sostituire]",
+          "en": "Documentaries and branded content documentaries: true stories, people and places. [placeholder text]"
+        },
+        "tag": "documentario",
+        "tipo": "documentario"
+      }
+    ],
+    "chiusura": {
+      "titolo": {
+        "it": "Hai un progetto in mente?",
+        "en": "Have a project in mind?"
+      },
+      "testo": {
+        "it": "Raccontamelo e ricevi un preventivo.",
+        "en": "Tell me about it and get a quote."
       }
     }
   }

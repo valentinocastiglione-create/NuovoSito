@@ -1,10 +1,11 @@
-SOLO GLI ULTIMI AGGIORNAMENTI (rispetto al pacchetto con la pagina About me e la foto)
+SOLO AGGIORNAMENTI PER IL SITO ONLINE (senza la pagina Servizi, che resta offline)
 
-  index.html                              link About me / Contatti centrati su mobile, niente link Servizi
-  sitemap.xml                             /about al posto di /contact, niente /servizi
+  index.html                         link About me / Contatti centrati su mobile (niente "Servizi")
+  sitemap.xml                        /about al posto di /contact
+  contenuti.json                     video Bunny di Falmec SICAM 2025 al posto di YouTube
+  portfolio/falmec-sicam-2025.html   pagina con il nuovo video
   portfolio/corale-maniaghese-music-video.html   sezione Backstage separata
   portfolio/donne-di-seta.html                   sezione Backstage separata
-  build-progetti.mjs                      serve solo a me (non va online, resta in .assetsignore)
+  build-progetti.mjs                 serve solo a me (resta in .assetsignore)
 
-Copia questi file dentro la cartella del sito sovrascrivendo i vecchi (le pagine in portfolio/ vanno nella cartella portfolio).
-Se NON hai ancora caricato il pacchetto precedente (About me, foto, biografia), serve quello completo.
+Copia i file nella cartella del sito sovrascrivendo (le pagine vanno nella cartella portfolio).

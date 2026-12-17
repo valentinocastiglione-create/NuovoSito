@@ -124,7 +124,7 @@ const projects = (data.progetti || []).map((p, i) => {
     youtube: p.youtube || '', vimeo: p.vimeo || '', personale: !!p.personale, clienteUrl: p.clienteUrl || '', miniatura: p.miniatura || '',
     ruolo: p.ruolo || '',
     crediti: Array.isArray(p.crediti) ? p.crediti : [],
-    videos: videosByTitle.get(String(p.titolo).trim()) || []
+    videos: p.bunny ? [].concat(p.bunny).filter(Boolean) : (videosByTitle.get(String(p.titolo).trim()) || [])   // "bunny": video principale della pagina progetto (la home resta com'è)
   };
 });
 projects.sort((a, b) => {
