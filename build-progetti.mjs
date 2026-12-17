@@ -53,8 +53,11 @@ function metaDescription(text, max = 158) {
     if (out.length >= 110) break;
   }
   if (out.length >= 60) return out;
-  const cut = flat.slice(0, max - 1);
-  return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+  const cut = flat.slice(0, max);
+  const cm = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf('; '));
+  if (cm >= 80) return cut.slice(0, cm) + '.';
+  const cut2 = flat.slice(0, max - 1);
+  return cut2.slice(0, cut2.lastIndexOf(' ')) + '…';
 }
 const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ''; };
 // crediti: voci come "Musica: Mario Rossi" oppure { "ruolo": {"it":"Musica","en":"Music"}, "nome": "Mario Rossi" }
@@ -119,6 +122,7 @@ const projects = (data.progetti || []).map((p, i) => {
     i, titolo: p.titolo, slug: p.slug ? slugify(p.slug) : slugify(p.titolo),
     nome, anno: p.anno || '', cliente: p.cliente || '',
     desc: p.descrizione || { it: '', en: '' },
+    metaDesc: p.metaDescrizione || null,   // testo breve per Google (facoltativo, 110-155 caratteri)
     tags, ordine: (p.ordine !== undefined && p.ordine !== null && p.ordine !== '' && !isNaN(Number(p.ordine))) ? Number(p.ordine) : null,
     galleria: Array.isArray(p.galleria) ? p.galleria : [],
     youtube: p.youtube || '', vimeo: p.vimeo || '', personale: !!p.personale, clienteUrl: p.clienteUrl || '', miniatura: p.miniatura || '',
@@ -158,8 +162,8 @@ function page(p, idx) {
   };
   const titleIt = mkTitle('it', typesIt);
   const titleEn = mkTitle('en', typesEn);
-  const descIt = metaDescription(L(p.desc, 'it'));
-  const descEn = metaDescription(L(p.desc, 'en'));
+  const descIt = L(p.metaDesc, 'it') || metaDescription(L(p.desc, 'it'));
+  const descEn = L(p.metaDesc, 'en') || metaDescription(L(p.desc, 'en'));
   const poster = p.miniatura ? assetUrl(p.miniatura) : '';
   const base = u => u.replace(/\/playlist\.m3u8.*$/, '');
   const posterOf = (u) => PV ? ph(L(p.nome, 'it'), p.i) : (poster || (u ? base(u) + '/thumbnail.jpg' : ''));
