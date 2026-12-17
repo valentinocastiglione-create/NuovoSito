@@ -2,6 +2,7 @@
 .git
 node_modules
 build-progetti.mjs
+build-servizi.mjs
 *.bat
 MANUALE-SITO.md
 MANUALE-SITO.pdf
