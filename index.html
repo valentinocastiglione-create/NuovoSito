@@ -12,19 +12,19 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.google-analytics.com https://img.youtube.com https://vz-90ccff20-99b.b-cdn.net; media-src 'self' blob: https://vz-90ccff20-99b.b-cdn.net; worker-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://vz-90ccff20-99b.b-cdn.net https://cdn.jsdelivr.net;">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Valentino Castiglione Filmmaker</title>
-<meta name="description" content="Valentino Castiglione — Videomaker e Filmmaker a Pordenone, Friuli Venezia Giulia. Produzione video professionale: spot pubblicitari, corporate movie, documentari, music video e riprese drone. Operativo a Pordenone, Udine, Venezia e in tutta Italia.">
+<title>Video aziendali e documentari a Pordenone | Valentino Castiglione</title>
+<meta name="description" content="Videomaker a Pordenone: video aziendali, documentari e riprese con drone in Friuli Venezia Giulia e Veneto. Produzioni cinematografiche per aziende e agenzie.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Valentino Castiglione">
-<meta property="og:title" content="Valentino Castiglione Filmmaker">
-<meta property="og:description" content="Videomaker e filmmaker in Friuli Venezia Giulia. Video aziendali e spot, documentari, video musicali e riprese aeree con drone.">
+<meta property="og:title" content="Video aziendali e documentari a Pordenone | Valentino Castiglione">
+<meta property="og:description" content="Video aziendali, documentari e riprese con drone in Friuli Venezia Giulia e Veneto. Produzioni cinematografiche per aziende e agenzie.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://www.valentinocastiglione.com">
 <meta property="og:image" content="https://www.valentinocastiglione.com/CONTENUTI_SITO/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Valentino Castiglione Filmmaker">
-<meta name="twitter:description" content="Videomaker e filmmaker in Friuli Venezia Giulia. Video aziendali e spot, documentari, video musicali e riprese aeree con drone.">
+<meta name="twitter:title" content="Video aziendali e documentari a Pordenone | Valentino Castiglione">
+<meta name="twitter:description" content="Video aziendali, documentari e riprese con drone in Friuli Venezia Giulia e Veneto. Produzioni cinematografiche per aziende e agenzie.">
 <meta name="twitter:image" content="https://www.valentinocastiglione.com/CONTENUTI_SITO/og-image.png">
 <link rel="preload" href="contenuti.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -528,6 +528,9 @@
     .cookie-actions { width: 100%; justify-content: flex-end; }
   }
 
+  /* ── H1 HOME (solo per motori di ricerca e screen reader) ── */
+  #home-h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
   /* ── FOOTER ── */
   #site-footer {
     position: fixed; z-index: 190;
@@ -792,6 +795,7 @@
         {"@type": "City", "name": "Venezia"},
         {"@type": "City", "name": "Trieste"},
         {"@type": "State", "name": "Friuli Venezia Giulia"},
+        {"@type": "State", "name": "Veneto"},
         {"@type": "Country", "name": "Italia"}
       ],
       "sameAs": [
@@ -828,7 +832,8 @@
         {"@type": "City", "name": "Udine"},
         {"@type": "City", "name": "Venezia"},
         {"@type": "City", "name": "Trieste"},
-        {"@type": "State", "name": "Friuli Venezia Giulia"}
+        {"@type": "State", "name": "Friuli Venezia Giulia"},
+        {"@type": "State", "name": "Veneto"}
       ],
       "serviceType": [
         "Produzione Video",
@@ -864,6 +869,8 @@
     <span id="panel-toggle-text">+</span>
   </button>
 </header>
+
+<h1 id="home-h1">Video aziendali e documentari cinematografici in Friuli Venezia Giulia e Veneto</h1>
 
 <div id="slide-counter">01 / 10</div>
 <a href="/about#contatti" class="chip" id="book-btn" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(255,255,255,0.92);color:#000;border-color:rgba(255,255,255,0.92);font-weight:500;letter-spacing:0.08em;text-decoration:none;transition:opacity 0.3s ease;height:48px;padding:0 24px;font-size:14px;">BOOK A PROJECT</a>
@@ -1229,7 +1236,7 @@ function renderProfile() {
   if (!PROFILE) return;
   const p = PROFILE;
   document.getElementById('panel-toggle').textContent = p.nome;
-  document.title = p.nome + ' Filmmaker';
+  document.title = LANG === 'en' ? 'Corporate videos and documentaries in Pordenone | Valentino Castiglione' : 'Video aziendali e documentari a Pordenone | Valentino Castiglione';
   const pName = document.querySelector('.panel-name');
   const pRole = document.querySelector('.panel-role');
   const pMeta = document.querySelector('.panel-meta');
@@ -1277,6 +1284,10 @@ function applyLang(lang) {
   document.querySelectorAll('a[data-nav]').forEach(a => { a.textContent = NAV[lang === 'en' ? 'en' : 'it'][a.dataset.nav]; });
   document.querySelectorAll('a[data-nav="services"]').forEach(a => { (a.closest('li') || a).hidden = !SHOW_SERVICES_LINK; });
   const pnl = document.getElementById('panel-nav-label'); if (pnl) pnl.textContent = NAV[lang === 'en' ? 'en' : 'it'].label;
+
+  // H1 home
+  const h1 = document.getElementById('home-h1');
+  if (h1) h1.textContent = lang === 'en' ? 'Corporate videos and cinematic documentaries in Friuli Venezia Giulia and Veneto' : 'Video aziendali e documentari cinematografici in Friuli Venezia Giulia e Veneto';
 
   // Book button
   const bb = document.getElementById('book-btn');
